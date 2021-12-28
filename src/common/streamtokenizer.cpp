@@ -65,13 +65,13 @@ void StreamTokenizer::addIgnore(uint32_t c) {
 	_ignores.push_back(c);
 }
 
-UString StreamTokenizer::getToken(SeekableReadStream &stream) {
+std::string StreamTokenizer::getToken(SeekableReadStream &stream) {
 	bool     chunkEnd  = false;
 	bool     inQuote   = false;
 	uint32_t separator = 0xFFFFFFFF;
 
 	uint32_t c;
-	UString token;
+	std::string token;
 
 	/* Run through the stream, character by character, checking their
 	 * "character classes" and collecting characters for a token. */
@@ -141,9 +141,9 @@ UString StreamTokenizer::getToken(SeekableReadStream &stream) {
 	/* Since we're technically operating on streams of arbitrary binary data,
 	 * we might have collected \0 characters. Cut off the token at that point.
 	 */
-	Common::UString::iterator nullChar = token.findFirst('\0');
-	if (nullChar != token.end())
-		token.truncate(nullChar);
+	std::string::size_type nullChar = token.find('\0');
+	if (nullChar != std::string::npos)
+		token.resize(nullChar);
 
 	/* If we stopped collecting at a chunk end, there's nothing left to do.
 	 * Just return the token.
@@ -210,6 +210,30 @@ size_t StreamTokenizer::getTokens(SeekableReadStream &stream, std::vector<UStrin
 	return realTokenCount;
 }
 
+size_t StreamTokenizer::getTokens(SeekableReadStream &stream, std::vector<std::string> &list,
+		size_t min, size_t max, const std::string &def) {
+
+	assert(max >= min);
+
+	list.clear();
+	list.reserve(min);
+
+	size_t realTokenCount = 0;
+	while (!isChunkEnd(stream) && (realTokenCount < max)) {
+		std::string token = getToken(stream);
+
+		if (!token.empty() || (_conSepRule != kRuleIgnoreAll)) {
+			list.push_back(token);
+			realTokenCount++;
+		}
+	}
+
+	while (list.size() < min)
+		list.push_back(def);
+
+	return realTokenCount;
+}
+
 void StreamTokenizer::findFirstToken(SeekableReadStream &stream) {
 	uint32_t c;
 	while ((c = stream.readChar()) != ReadStream::kEOF) {
@@ -222,7 +246,7 @@ void StreamTokenizer::findFirstToken(SeekableReadStream &stream) {
 
 void StreamTokenizer::skipToken(SeekableReadStream &stream, size_t n) {
 	while (n-- > 0)
-		UString token = getToken(stream);
+		getToken(stream);
 }
 
 void StreamTokenizer::skipChunk(SeekableReadStream &stream) {

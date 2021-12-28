@@ -26,6 +26,7 @@
 #define COMMON_STREAMTOKENIZER_H
 
 #include <list>
+#include <string>
 #include <vector>
 
 #include "src/common/types.h"
@@ -109,7 +110,7 @@ public:
 	 *  before this character. Only a call to nextChunk() will move the
 	 *  stream past it.
 	 */
-	UString getToken(SeekableReadStream &stream);
+	std::string getToken(SeekableReadStream &stream);
 
 	/** Parse tokens out of the stream.
 	 *
@@ -125,6 +126,21 @@ public:
 	 */
 	size_t getTokens(SeekableReadStream &stream, std::vector<UString> &list,
 			size_t min = 0, size_t max = SIZE_MAX, const UString &def = "");
+
+	/** Parse tokens out of the stream.
+	 *
+	 *  This method calls getToken() repeatedly and collects all tokens
+	 *  into a list.
+	 *
+	 *  @param  stream The stream to parse out of.
+	 *  @param  list The list to parse into.
+	 *  @param  min Minimum number of tokens to parse.
+	 *  @param  max Maximum number of tokens to parse.
+	 *  @param  def Non-existing tokens are assigned this value.
+	 *  @return The number of existing tokens parsed.
+	 */
+	size_t getTokens(SeekableReadStream &stream, std::vector<std::string> &list,
+			size_t min = 0, size_t max = SIZE_MAX, const std::string &def = "");
 
 	/** Find the first token character, skipping past separators.
 	 *
