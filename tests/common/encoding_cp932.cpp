@@ -66,7 +66,7 @@ static const size_t stringBytes = 18;
 static const size_t stringChars =  9;
 
 // The example string encoded as UTF-8 (part of the opening to the The Tale of the Heike)
-static const Common::UString stringUString = Common::UString("\xe7""\xa5""\x87""\xe5""\x9c""\x92""\xe7""\xb2""\xbe""\xe8""\x88""\x8e""\xe3""\x81""\xae""\xe9""\x90""\x98""\xe3""\x81""\xae""\xe8""\x81""\xb2""\xe3""\x80""\x81");
+static const std::string stringUString("\xe7""\xa5""\x87""\xe5""\x9c""\x92""\xe7""\xb2""\xbe""\xe8""\x88""\x8e""\xe3""\x81""\xae""\xe9""\x90""\x98""\xe3""\x81""\xae""\xe8""\x81""\xb2""\xe3""\x80""\x81");
 
 // The actual tests live here
 #include "tests/common/encoding_tests.h"

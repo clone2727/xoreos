@@ -66,7 +66,7 @@ static const size_t stringBytes = 18;
 static const size_t stringChars =  9;
 
 // The example string encoded as UTF-8 (random words from a Lorem Ipsum generator)
-static const Common::UString stringUString = Common::UString("\xe4""\xb8""\x8d""\xe9""\x82""\xa3""\xe5""\x8a""\x87""\xe5""\xa4""\x96""\xe8""\xb5""\xb7""\xe6""\xb4""\xbb""\xe5""\xa2""\x9e""\xe6""\x88""\x96""\xe3""\x80""\x82");
+static const std::string stringUString("\xe4""\xb8""\x8d""\xe9""\x82""\xa3""\xe5""\x8a""\x87""\xe5""\xa4""\x96""\xe8""\xb5""\xb7""\xe6""\xb4""\xbb""\xe5""\xa2""\x9e""\xe6""\x88""\x96""\xe3""\x80""\x82");
 
 // The actual tests live here
 #include "tests/common/encoding_tests.h"

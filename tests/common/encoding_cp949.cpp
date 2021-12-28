@@ -66,7 +66,7 @@ static const size_t stringBytes = 21;
 static const size_t stringChars = 12;
 
 // The example string encoded as UTF-8 ("Sky, Wind, Star and Poem", title of a collection of poems by Yun Dong-ju)
-static const Common::UString stringUString = Common::UString("\xed""\x95""\x98""\xeb""\x8a""\x98""\xea""\xb3""\xbc""\x20""\xeb""\xb0""\x94""\xeb""\x9e""\x8c""\xea""\xb3""\xbc""\x20""\xeb""\xb3""\x84""\xea""\xb3""\xbc""\x20""\xec""\x8b""\x9c");
+static const std::string stringUString("\xed""\x95""\x98""\xeb""\x8a""\x98""\xea""\xb3""\xbc""\x20""\xeb""\xb0""\x94""\xeb""\x9e""\x8c""\xea""\xb3""\xbc""\x20""\xeb""\xb3""\x84""\xea""\xb3""\xbc""\x20""\xec""\x8b""\x9c");
 
 // The actual tests live here
 #include "tests/common/encoding_tests.h"

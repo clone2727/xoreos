@@ -67,7 +67,7 @@ static const size_t stringBytes = 6;
 static const size_t stringChars = 6;
 
 // The example string encoded as UTF-8
-static const Common::UString stringUString = Common::UString("Foobar");
+static const std::string stringUString("Foobar");
 
 // The actual tests live here
 #include "tests/common/encoding_tests.h"

@@ -355,22 +355,22 @@ void SerializationWriteStream::readOrWriteChar(const char &value) {
 
 void SerializationWriteStream::readOrWriteBytePrefixedASCIIString(Common::UString &value) {
 	_stream.writeByte(value.size());
-	Common::writeString(_stream, value, Common::kEncodingASCII, false);
+	Common::writeString(_stream, value.toString(), Common::kEncodingASCII, false);
 }
 
 void SerializationWriteStream::readOrWriteUint32LEPrefixedASCIIString(Common::UString &value) {
 	_stream.writeUint32LE(value.size());
-	Common::writeString(_stream, value, Common::kEncodingASCII, false);
+	Common::writeString(_stream, value.toString(), Common::kEncodingASCII, false);
 }
 
 void SerializationWriteStream::readOrWriteBytePrefixedASCIIString(const Common::UString &value) {
 	_stream.writeByte(value.size());
-	Common::writeString(_stream, value, Common::kEncodingASCII, false);
+	Common::writeString(_stream, value.toString(), Common::kEncodingASCII, false);
 }
 
 void SerializationWriteStream::readOrWriteUint32LEPrefixedASCIIString(const Common::UString &value) {
 	_stream.writeUint32LE(value.size());
-	Common::writeString(_stream, value, Common::kEncodingASCII, false);
+	Common::writeString(_stream, value.toString(), Common::kEncodingASCII, false);
 }
 
 } // End of namespace Common

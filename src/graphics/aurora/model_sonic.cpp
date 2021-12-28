@@ -201,7 +201,7 @@ uint8_t Model_Sonic::readInfoOffset(ParserContext &ctx, Infos &infos, uint32_t o
 	}
 
 	for (uint i = 0; i < count; i++)
-		infos[i].name = Common::readStringFixed(*ctx.nsbmd, Common::kEncodingASCII, 16).toLower();
+		infos[i].name = Common::UString(Common::readStringFixed(*ctx.nsbmd, Common::kEncodingASCII, 16)).toLower();
 
 	return count;
 }
@@ -227,7 +227,7 @@ uint8_t Model_Sonic::readInfoOffsetCount(ParserContext &ctx, Infos &infos, uint3
 	}
 
 	for (uint i = 0; i < count; i++)
-		infos[i].name = Common::readStringFixed(*ctx.nsbmd, Common::kEncodingASCII, 16).toLower();
+		infos[i].name = Common::UString(Common::readStringFixed(*ctx.nsbmd, Common::kEncodingASCII, 16)).toLower();
 
 	return count;
 }

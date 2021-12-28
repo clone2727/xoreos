@@ -93,7 +93,7 @@ void ZipFile::load(SeekableReadStream &zip) {
 
 		iFile.offset = zip.readUint32LE();
 
-		file.name = readStringFixed(zip, kEncodingASCII, nameLength).toLower();
+		file.name = Common::UString(readStringFixed(zip, kEncodingASCII, nameLength)).toLower();
 
 		zip.skip(extraLength);
 		zip.skip(commentLength);

@@ -67,7 +67,7 @@ static const size_t stringBytes = 6;
 static const size_t stringChars = 6;
 
 // The example string encoded as UTF-8 (Foobar, o and a with diaereses)
-static const Common::UString stringUString = Common::UString("F""\xc3""\xb6""\xc3""\xb6""b""\xc3""\xa4""r");
+static const std::string stringUString("F""\xc3""\xb6""\xc3""\xb6""b""\xc3""\xa4""r");
 
 // The actual tests live here
 #include "tests/common/encoding_tests.h"

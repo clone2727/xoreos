@@ -104,7 +104,7 @@ void HERFFile::readDictionary(Common::SeekableReadStream &herf, std::map<uint32_
 			break;
 
 		uint32_t hash = herf.readUint32LE();
-		dict[hash] = Common::readStringFixed(herf, Common::kEncodingASCII, 128).toLower();
+		dict[hash] = Common::UString(Common::readStringFixed(herf, Common::kEncodingASCII, 128)).toLower();
 	}
 
 	herf.seek(pos);

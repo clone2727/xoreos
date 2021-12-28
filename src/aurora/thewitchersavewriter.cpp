@@ -55,8 +55,8 @@ TheWitcherSaveWriter::TheWitcherSaveWriter(const Common::UString &areaName, Comm
 	Common::writeStringFixed(stream, "Lightning Storm", Common::kEncodingUTF16LE, 2048);
 
 	// Write the current area name two times
-	Common::writeStringFixed(stream, areaName, Common::kEncodingUTF16LE, 2048);
-	Common::writeStringFixed(stream, areaName, Common::kEncodingUTF16LE, 2048);
+	Common::writeStringFixed(stream, areaName.toString(), Common::kEncodingUTF16LE, 2048);
+	Common::writeStringFixed(stream, areaName.toString(), Common::kEncodingUTF16LE, 2048);
 
 	// Write 2048 zeros
 	stream.writeZeros(2048);
@@ -83,7 +83,7 @@ void TheWitcherSaveWriter::finish() {
 	for (size_t i = 0; i < _resources.size(); ++i) {
 		const Resource &r = _resources[i];
 		_stream.writeUint32LE(r.name.size());
-		Common::writeString(_stream, r.name, Common::kEncodingASCII, false);
+		Common::writeString(_stream, r.name.toString(), Common::kEncodingASCII, false);
 		_stream.writeUint32LE(r.size);
 		_stream.writeUint32LE(r.offset);
 	}

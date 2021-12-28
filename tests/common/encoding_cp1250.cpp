@@ -67,7 +67,7 @@ static const size_t stringBytes = 6;
 static const size_t stringChars = 6;
 
 // The example string encoded as UTF-8 (Loocar, L with stroke, o and a with diaereses, c with caron)
-static const Common::UString stringUString = Common::UString("\xc5""\x81""\xc3""\xb6""\xc3""\xb6""\xc4""\x8d""\xc3""\xa4""r");
+static const std::string stringUString("\xc5""\x81""\xc3""\xb6""\xc3""\xb6""\xc4""\x8d""\xc3""\xa4""r");
 
 // The actual tests live here
 #include "tests/common/encoding_tests.h"

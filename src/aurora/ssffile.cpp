@@ -350,7 +350,7 @@ void SSFFile::writeNWN(Common::WriteStream &out, size_t soundFileLen) const {
 	}
 
 	for (SoundSet::const_iterator s = _sounds.begin(); s != _sounds.end(); ++s) {
-		Common::writeStringFixed(out, s->soundFile, Common::kEncodingASCII, soundFileLen);
+		Common::writeStringFixed(out, s->soundFile.toString(), Common::kEncodingASCII, soundFileLen);
 
 		out.writeUint32LE(s->strRef);
 	}

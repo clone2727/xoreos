@@ -33,7 +33,6 @@
 #include "src/common/encoding.h"
 #include "src/common/error.h"
 #include "src/common/singleton.h"
-#include "src/common/ustring.h"
 #include "src/common/memreadstream.h"
 #include "src/common/writestream.h"
 
@@ -97,14 +96,14 @@ public:
 		return false;
 	}
 
-	UString convert(Encoding encoding, byte *data, size_t n) {
+	std::string convert(Encoding encoding, byte *data, size_t n) {
 		if (((size_t) encoding) >= kEncodingMAX)
 			throw Exception("Invalid encoding %d", encoding);
 
 		return convert(_contextFrom[encoding], data, n, kEncodingGrowthFrom[encoding], 1);
 	}
 
-	MemoryReadStream *convert(Encoding encoding, const UString &str, bool terminate = true) {
+	MemoryReadStream *convert(Encoding encoding, const std::string &str, bool terminate = true) {
 		if (((size_t) encoding) >= kEncodingMAX)
 			throw Exception("Invalid encoding %d", encoding);
 
@@ -143,7 +142,7 @@ private:
 		return convData.release();
 	}
 
-	UString convert(iconv_t &ctx, byte *data, size_t n, size_t growth, size_t termSize) {
+	std::string convert(iconv_t &ctx, byte *data, size_t n, size_t growth, size_t termSize) {
 		if (ctx == ((iconv_t) -1))
 			return "[!!!]";
 
@@ -155,10 +154,10 @@ private:
 		while (termSize-- > 0)
 			dataOut[size++] = '\0';
 
-		return UString(reinterpret_cast<const char *>(dataOut.get()));
+		return std::string(reinterpret_cast<const char *>(dataOut.get()));
 	}
 
-	MemoryReadStream *convert(iconv_t &ctx, const UString &str, size_t growth, size_t termSize) {
+	MemoryReadStream *convert(iconv_t &ctx, const std::string &str, size_t growth, size_t termSize) {
 		if (ctx == ((iconv_t) -1))
 			return 0;
 
@@ -177,13 +176,13 @@ private:
 		return new MemoryReadStream(dataOut.release(), size, true);
 	}
 
-	MemoryReadStream *clean7bitASCII(const UString &str, bool terminate) {
+	MemoryReadStream *clean7bitASCII(const std::string &str, bool terminate) {
 		std::unique_ptr<byte[]> dataOut = std::make_unique<byte[]>(str.size() + (terminate ? 1 : 0));
 
 		size_t size = 0;
-		for (UString::iterator c = str.begin(); c != str.end(); ++c)
-			if (String::isASCII(*c))
-				dataOut[size++] = *c;
+		for (char c : str)
+			if (String::isASCII(c))
+				dataOut[size++] = c;
 
 		if (terminate)
 			dataOut[size++] = '\0';
@@ -200,7 +199,7 @@ DECLARE_SINGLETON(Common::ConversionManager)
 
 namespace Common {
 
-UString getEncodingName(Encoding encoding) {
+std::string getEncodingName(Encoding encoding) {
 	if (((size_t) encoding) >= kEncodingMAX)
 		return "Invalid";
 
@@ -284,7 +283,7 @@ static void writeFakeChar(std::vector<byte> &output, uint32_t c, Encoding encodi
 	}
 }
 
-static UString createString(std::vector<byte> &output, Encoding encoding) {
+static std::string createString(std::vector<byte> &output, Encoding encoding) {
 	if (output.empty())
 		return "";
 
@@ -292,7 +291,7 @@ static UString createString(std::vector<byte> &output, Encoding encoding) {
 		case kEncodingASCII:
 		case kEncodingUTF8:
 			output.push_back('\0');
-			return UString(reinterpret_cast<const char *>(&output[0]));
+			return std::string(reinterpret_cast<const char *>(&output[0]));
 
 		default:
 			return ConvMan.convert(encoding, &output[0], output.size());
@@ -301,7 +300,7 @@ static UString createString(std::vector<byte> &output, Encoding encoding) {
 	return "";
 }
 
-UString readString(SeekableReadStream &stream, Encoding encoding) {
+std::string readString(SeekableReadStream &stream, Encoding encoding) {
 	std::vector<byte> output;
 
 	uint32_t c;
@@ -311,7 +310,7 @@ UString readString(SeekableReadStream &stream, Encoding encoding) {
 	return createString(output, encoding);
 }
 
-UString readStringFixed(SeekableReadStream &stream, Encoding encoding, size_t length) {
+std::string readStringFixed(SeekableReadStream &stream, Encoding encoding, size_t length) {
 	if (length == 0)
 		return "";
 
@@ -324,7 +323,7 @@ UString readStringFixed(SeekableReadStream &stream, Encoding encoding, size_t le
 	return createString(output, encoding);
 }
 
-UString readStringLine(SeekableReadStream &stream, Encoding encoding) {
+std::string readStringLine(SeekableReadStream &stream, Encoding encoding) {
 	std::vector<byte> output;
 
 	uint32_t c;
@@ -341,7 +340,7 @@ UString readStringLine(SeekableReadStream &stream, Encoding encoding) {
 	return createString(output, encoding);
 }
 
-UString readString(const byte *data, size_t size, Encoding encoding) {
+std::string readString(const byte *data, size_t size, Encoding encoding) {
 	if (size == 0)
 		return "";
 
@@ -353,7 +352,7 @@ UString readString(const byte *data, size_t size, Encoding encoding) {
 	return createString(output, encoding);
 }
 
-size_t writeString(WriteStream &stream, const Common::UString &str, Encoding encoding, bool terminate) {
+size_t writeString(WriteStream &stream, const std::string &str, Encoding encoding, bool terminate) {
 	std::unique_ptr<MemoryReadStream> data(convertString(str, encoding, terminate));
 
 	const size_t n = stream.writeStream(*data);
@@ -361,7 +360,7 @@ size_t writeString(WriteStream &stream, const Common::UString &str, Encoding enc
 	return n;
 }
 
-void writeStringFixed(WriteStream &stream, const Common::UString &str, Encoding encoding, size_t length) {
+void writeStringFixed(WriteStream &stream, const std::string &str, Encoding encoding, size_t length) {
 	if (length == 0)
 		return;
 
@@ -372,7 +371,7 @@ void writeStringFixed(WriteStream &stream, const Common::UString &str, Encoding 
 		stream.writeByte(0);
 }
 
-MemoryReadStream *convertString(const UString &str, Encoding encoding, bool terminateString) {
+MemoryReadStream *convertString(const std::string &str, Encoding encoding, bool terminateString) {
 	if (encoding == kEncodingUTF8)
 		return new MemoryReadStream(reinterpret_cast<const byte *>(str.c_str()),
 		                            std::strlen(str.c_str()) + (terminateString ? 1 : 0));

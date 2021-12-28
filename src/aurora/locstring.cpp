@@ -182,7 +182,7 @@ static Common::SeekableReadStream *convertString(const Common::UString &str, uin
 	if (encoding == Common::kEncodingInvalid)
 		encoding = Common::kEncodingASCII;
 
-	return Common::convertString(str, encoding, terminateString);
+	return Common::convertString(str.toString(), encoding, terminateString);
 }
 
 uint32_t LocString::getWrittenSize(bool withNullTerminate) const {

@@ -67,7 +67,7 @@ static const size_t stringBytes = 6;
 static const size_t stringChars = 6;
 
 // The example string encoded as UTF-8 (Foobar, transcripted into the Cyrillic alphabet)
-static const Common::UString stringUString = Common::UString("\xd0""\xa4""\xd0""\xbe""\xd0""\xbe""\xd0""\xb1""\xd0""\xb0""\xd1""\x80");
+static const std::string stringUString("\xd0""\xa4""\xd0""\xbe""\xd0""\xbe""\xd0""\xb1""\xd0""\xb0""\xd1""\x80");
 
 // The actual tests live here
 #include "tests/common/encoding_tests.h"

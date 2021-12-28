@@ -241,7 +241,7 @@ void ERFWriter::addV20(const Common::UString &resRef, FileType resType, Common::
 	// Write the resource table entry.
 	_stream.seek(_resourceTableOffset + _currentFileCount * 72);
 
-	Common::writeStringFixed(_stream, TypeMan.addFileType(resRef, resType), Common::kEncodingUTF16LE, 64);
+	Common::writeStringFixed(_stream, TypeMan.addFileType(resRef, resType).toString(), Common::kEncodingUTF16LE, 64);
 	_stream.writeUint32LE(_offsetToResourceData);
 	_stream.writeUint32LE(size);
 
@@ -281,7 +281,7 @@ void ERFWriter::addV22(const Common::UString &resRef, FileType resType, Common::
 	// Write the resource table entry.
 	_stream.seek(_resourceTableOffset + _currentFileCount * 76);
 
-	Common::writeStringFixed(_stream, TypeMan.addFileType(resRef, resType), Common::kEncodingUTF16LE, 64);
+	Common::writeStringFixed(_stream, TypeMan.addFileType(resRef, resType).toString(), Common::kEncodingUTF16LE, 64);
 	_stream.writeUint32LE(_offsetToResourceData);
 	_stream.writeUint32LE(size);
 	_stream.writeUint32LE(uncompressedSize);

@@ -62,7 +62,7 @@ static inline uint32_t hashStringDJB2(const UString &string) {
 static inline uint32_t hashStringDJB2(const UString &string, Encoding encoding) {
 	uint32_t hash = 5381;
 
-	std::unique_ptr<SeekableReadStream> data(convertString(string, encoding, false));
+	std::unique_ptr<SeekableReadStream> data(convertString(string.toString(), encoding, false));
 	if (!data)
 		return hash;
 
@@ -91,7 +91,7 @@ static inline uint32_t hashStringFNV32(const UString &string) {
 static inline uint32_t hashStringFNV32(const UString &string, Encoding encoding) {
 	uint32_t hash = 0x811C9DC5;
 
-	std::unique_ptr<SeekableReadStream> data(convertString(string, encoding, false));
+	std::unique_ptr<SeekableReadStream> data(convertString(string.toString(), encoding, false));
 	if (!data)
 		return hash;
 
@@ -120,7 +120,7 @@ static inline uint64_t hashStringFNV64(const UString &string) {
 static inline uint64_t hashStringFNV64(const UString &string, Encoding encoding) {
 	uint64_t hash = 0xCBF29CE484222325LL;
 
-	std::unique_ptr<SeekableReadStream> data(convertString(string, encoding, false));
+	std::unique_ptr<SeekableReadStream> data(convertString(string.toString(), encoding, false));
 	if (!data)
 		return hash;
 
@@ -204,7 +204,7 @@ static inline uint32_t hashStringCRC32(const UString &string) {
 static inline uint32_t hashStringCRC32(const UString &string, Encoding encoding) {
 	uint32_t hash = 0xFFFFFFFF;
 
-	std::unique_ptr<SeekableReadStream> data(convertString(string, encoding, false));
+	std::unique_ptr<SeekableReadStream> data(convertString(string.toString(), encoding, false));
 	if (!data)
 		return hash;
 

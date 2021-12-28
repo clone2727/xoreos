@@ -477,7 +477,7 @@ void NSBTXFile::readTextures(Common::SeekableSubReadStreamEndian &nsbtx) {
 	}
 
 	for (Textures::iterator t = _textures.begin(); t != _textures.end(); ++t)
-		t->name = Common::readStringFixed(nsbtx, Common::kEncodingASCII, 16).toLower();
+		t->name = Common::UString(Common::readStringFixed(nsbtx, Common::kEncodingASCII, 16)).toLower();
 }
 
 void NSBTXFile::readPalettes(Common::SeekableSubReadStreamEndian &nsbtx) {
@@ -503,7 +503,7 @@ void NSBTXFile::readPalettes(Common::SeekableSubReadStreamEndian &nsbtx) {
 	}
 
 	for (Palettes::iterator p = _palettes.begin(); p != _palettes.end(); ++p)
-		p->name = Common::readStringFixed(nsbtx, Common::kEncodingASCII, 16).toLower();
+		p->name = Common::UString(Common::readStringFixed(nsbtx, Common::kEncodingASCII, 16)).toLower();
 }
 
 void NSBTXFile::createResourceList() {

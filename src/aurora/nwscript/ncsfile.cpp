@@ -512,7 +512,7 @@ void NCSFile::o_const(InstructionType type) {
 
 		case kInstTypeString:
 		case kInstTypeResource: {
-			_stack.push(Common::readStringFixed(*_script, Common::kEncodingASCII, _script->readUint16BE()));
+			_stack.push(Common::UString(Common::readStringFixed(*_script, Common::kEncodingASCII, _script->readUint16BE())));
 			break;
 		}
 

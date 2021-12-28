@@ -87,7 +87,7 @@ void NDSFile::readNames(Common::SeekableReadStream &nds, uint32_t offset, uint32
 		if ((nameLength == 0) || ((size_t)nds.pos() >= (size_t)(offset + length)))
 			break;
 
-		Common::UString name = Common::readStringFixed(nds, Common::kEncodingASCII, nameLength).toLower();
+		Common::UString name = Common::UString(Common::readStringFixed(nds, Common::kEncodingASCII, nameLength)).toLower();
 
 		res.name  = TypeMan.setFileType(name, kFileTypeNone);
 		res.type  = TypeMan.getFileType(name);
