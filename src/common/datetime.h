@@ -25,10 +25,11 @@
 #ifndef COMMON_TIME_H
 #define COMMON_TIME_H
 
+#include <string>
+
 #include <boost/date_time/posix_time/posix_time.hpp>
 
 #include "src/common/types.h"
-#include "src/common/ustring.h"
 
 namespace Common {
 
@@ -57,7 +58,7 @@ public:
 	 *               with the date and the time separated by a 'T', but the individual
 	 *               parts of the date and time not separated at all.
 	 */
-	DateTime(const UString &value);
+	DateTime(const std::string &value);
 
 	/** Return the year in the Gregorian calendar. */
 	uint16_t getYear () const { return date().year(); }
@@ -104,7 +105,7 @@ public:
 	 *
 	 *  @param sep Use this character as the separator character.
 	 */
-	UString formatDateISO(uint32_t sep = 0) const;
+	std::string formatDateISO(uint32_t sep = 0) const;
 
 	/** Return a string representation of the time in ISO 8601 format.
 	 *
@@ -118,7 +119,7 @@ public:
 	 *
 	 *  @param sep Use this character as the separator character.
 	 */
-	UString formatTimeISO(uint32_t sep = 0) const;
+	std::string formatTimeISO(uint32_t sep = 0) const;
 
 	/** Return a string representation of the date and time in ISO 8601 format.
 	 *
@@ -133,7 +134,7 @@ public:
 	 *  @param sepDate Use this character as the separator between the date elements.
 	 *  @param sepTime Use this character as the separator between the time elements.
 	 */
-	UString formatDateTimeISO(uint32_t sep = 0, uint32_t sepDate = 0, uint32_t sepTime = 0) const;
+	std::string formatDateTimeISO(uint32_t sep = 0, uint32_t sepDate = 0, uint32_t sepTime = 0) const;
 };
 
 } // End of namespace Common

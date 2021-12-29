@@ -48,7 +48,7 @@ DateTime::DateTime(TimeZone zone) : ptime(not_a_date_time) {
 	}
 }
 
-DateTime::DateTime(const UString &value) : ptime(not_a_date_time) {
+DateTime::DateTime(const std::string &value) : ptime(not_a_date_time) {
 	try {
 		ptime::operator=(from_iso_string(value.c_str()));
 	} catch (std::exception &e) {
@@ -59,8 +59,8 @@ DateTime::DateTime(const UString &value) : ptime(not_a_date_time) {
 	}
 }
 
-UString DateTime::formatDateISO(uint32_t sep) const {
-	const UString sepStr(sep, sep ? 1 : 0);
+std::string DateTime::formatDateISO(uint32_t sep) const {
+	const std::string sepStr = String::convertToUTF8(sep);
 
 	return String::format("%04d%s%02d%s%02d",
 	                       (int) date().year() , sepStr.c_str(),
@@ -68,8 +68,8 @@ UString DateTime::formatDateISO(uint32_t sep) const {
 	                       (int) date().day());
 }
 
-UString DateTime::formatTimeISO(uint32_t sep) const {
-	const UString sepStr(sep, sep ? 1 : 0);
+std::string DateTime::formatTimeISO(uint32_t sep) const {
+	const std::string sepStr = String::convertToUTF8(sep);
 
 	return String::format("%02d%s%02d%s%02d",
 	                       (int) time_of_day().hours()  , sepStr.c_str(),
@@ -77,8 +77,8 @@ UString DateTime::formatTimeISO(uint32_t sep) const {
 	                       (int) time_of_day().seconds());
 }
 
-UString DateTime::formatDateTimeISO(uint32_t sep, uint32_t sepDate, uint32_t sepTime) const {
-	const UString sepStr(sep, sep ? 1 : 0);
+std::string DateTime::formatDateTimeISO(uint32_t sep, uint32_t sepDate, uint32_t sepTime) const {
+	const std::string sepStr = String::convertToUTF8(sep);
 
 	return String::format("%s%s%s", formatDateISO(sepDate).c_str(), sepStr.c_str(),
 	                                 formatTimeISO(sepTime).c_str());
