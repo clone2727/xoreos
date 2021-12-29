@@ -145,6 +145,13 @@ inline bool equalsIgnoreCase(const char *left, const char *right) {
 	return compareIgnoreCase(left, right) == 0;
 }
 
+/** Case insensitive compare operator for strings. */
+struct iless {
+	inline bool operator() (const std::string &left, const std::string &right) const {
+		return compareIgnoreCase(left, right) < 0;
+	}
+};
+
 } // End of namespace String
 } // End of namespace Common
 
