@@ -48,7 +48,7 @@ ConfigManager::ConfigManager() : _changed(false), _domainApp(0), _domainGame(0) 
 ConfigManager::~ConfigManager() {
 }
 
-void ConfigManager::setConfigFile(const UString &file) {
+void ConfigManager::setConfigFile(const std::string &file) {
 	_configFile = file;
 }
 
@@ -70,7 +70,7 @@ void ConfigManager::clearCommandline() {
 }
 
 bool ConfigManager::fileExists() const {
-	return FilePath::isRegularFile(getConfigFile().toString());
+	return FilePath::isRegularFile(getConfigFile());
 }
 
 bool ConfigManager::changed() const {
@@ -81,7 +81,7 @@ bool ConfigManager::load() {
 	clear();
 
 	// Check that the config file actually exists.
-	std::string file = getConfigFile().toString();
+	std::string file = getConfigFile();
 	if (!FilePath::isRegularFile(file))
 		return false;
 
@@ -120,7 +120,7 @@ bool ConfigManager::save() {
 		return true;
 
 	// Create the directories in the path, if necessary
-	std::string file = FilePath::canonicalize(getConfigFile().toString());
+	std::string file = FilePath::canonicalize(getConfigFile());
 
 	try {
 		FilePath::createDirectories(FilePath::getDirectory(file));
@@ -159,11 +159,11 @@ void ConfigManager::create() {
 	_domainApp = _config->addDomain(kDomainApp);
 }
 
-UString ConfigManager::findGame(const UString &path) {
+std::string ConfigManager::findGame(const std::string &path) {
 	if (!_config)
 		return "";
 
-	std::string canonicalPath = FilePath::canonicalize(path.toString());
+	std::string canonicalPath = FilePath::canonicalize(path);
 
 	try {
 		const ConfigFile::DomainList &domains = _config->getDomains();
@@ -171,7 +171,7 @@ UString ConfigManager::findGame(const UString &path) {
 			if ((*d)->getName() == kDomainApp)
 				continue;
 
-			std::string domainPath = (*d)->getString("path").toString();
+			std::string domainPath = (*d)->getString("path");
 			if (domainPath.empty())
 				continue;
 
@@ -185,11 +185,11 @@ UString ConfigManager::findGame(const UString &path) {
 	return "";
 }
 
-UString ConfigManager::createGameID(const UString &path) {
+std::string ConfigManager::createGameID(const std::string &path) {
 	if (!_config)
 		return "";
 
-	std::string canonicalStem = FilePath::getStem(FilePath::canonicalize(path.toString()));
+	std::string canonicalStem = FilePath::getStem(FilePath::canonicalize(path));
 
 	std::string target;
 	for (std::string::iterator s = canonicalStem.begin(); s != canonicalStem.end(); ++s) {
@@ -206,7 +206,7 @@ UString ConfigManager::createGameID(const UString &path) {
 		return target;
 
 	for (uint32_t i = 0; i < 65536; i++) {
-		UString targetNumbered = String::format("%s_%d", target.c_str(), i);
+		std::string targetNumbered = String::format("%s_%d", target.c_str(), i);
 
 		if (!_config->hasDomain(targetNumbered))
 			return targetNumbered;
@@ -215,7 +215,7 @@ UString ConfigManager::createGameID(const UString &path) {
 	return "";
 }
 
-UString ConfigManager::createGame(const UString &path, UString target) {
+std::string ConfigManager::createGame(const std::string &path, std::string target) {
 	if (target.empty()) {
 		target = createGameID(path);
 		if (target.empty())
@@ -225,21 +225,21 @@ UString ConfigManager::createGame(const UString &path, UString target) {
 	ConfigDomain *gameDomain = _config->addDomain(target);
 	assert(gameDomain);
 
-	gameDomain->setString("path", Common::FilePath::canonicalize(path.toString(), false));
+	gameDomain->setString("path", Common::FilePath::canonicalize(path, false));
 
 	_changed = true;
 
 	return target;
 }
 
-bool ConfigManager::hasGame(const UString &gameID) {
+bool ConfigManager::hasGame(const std::string &gameID) {
 	if (!_config)
 		return false;
 
 	return _config->getDomain(gameID) != 0;
 }
 
-bool ConfigManager::setGame(const UString &gameID) {
+bool ConfigManager::setGame(const std::string &gameID) {
 	// Clear the current game domain
 	_domainDefaultGame.reset();
 	_domainGameTemp.reset();
@@ -271,14 +271,14 @@ bool ConfigManager::isInGame() const {
 	return _domainGame && _domainDefaultGame && _domainGameTemp;
 }
 
-bool ConfigManager::hasKey(const UString &key) const {
+bool ConfigManager::hasKey(const std::string &key) const {
 	// Look up the key in order of priority
 	return hasKey(_domainCommandline.get(), key) || // First command line
 	       hasKey(_domainGame             , key) || // Then game
 	       hasKey(_domainApp              , key);   // Then application
 }
 
-bool ConfigManager::getKey(const UString &key, UString &value) const {
+bool ConfigManager::getKey(const std::string &key, std::string &value) const {
 	// Look up the key in order of priority
 	return getKey(_domainCommandline.get(), key, value) || // First command line
 	       getKey(_domainGameTemp.get()   , key, value) || // Then temporary game settings
@@ -288,16 +288,16 @@ bool ConfigManager::getKey(const UString &key, UString &value) const {
 	       getKey(_domainDefaultApp.get() , key, value);   // Then application defaults
 }
 
-UString ConfigManager::getString(const UString &key) const {
-	UString value;
+std::string ConfigManager::getString(const std::string &key) const {
+	std::string value;
 	if (!getKey(key, value))
 		value = getDefaultKey(key);
 
 	return value;
 }
 
-bool ConfigManager::getBool(const UString &key) const {
-	UString value;
+bool ConfigManager::getBool(const std::string &key) const {
+	std::string value;
 	if (!getKey(key, value))
 		value = getDefaultKey(key);
 
@@ -307,8 +307,8 @@ bool ConfigManager::getBool(const UString &key) const {
 	return x;
 }
 
-int ConfigManager::getInt(const UString &key) const {
-	UString value;
+int ConfigManager::getInt(const std::string &key) const {
+	std::string value;
 	if (!getKey(key, value))
 		value = getDefaultKey(key);
 
@@ -318,8 +318,8 @@ int ConfigManager::getInt(const UString &key) const {
 	return x;
 }
 
-double ConfigManager::getDouble(const UString &key) const {
-	UString value;
+double ConfigManager::getDouble(const std::string &key) const {
+	std::string value;
 	if (!getKey(key, value))
 		value = getDefaultKey(key);
 
@@ -329,16 +329,16 @@ double ConfigManager::getDouble(const UString &key) const {
 	return x;
 }
 
-UString ConfigManager::getString(const UString &key, const UString &def) const {
-	UString value;
+std::string ConfigManager::getString(const std::string &key, const std::string &def) const {
+	std::string value;
 	if (!getKey(key, value))
 		return def;
 
 	return value;
 }
 
-bool ConfigManager::getBool(const UString &key, bool def) const {
-	UString value;
+bool ConfigManager::getBool(const std::string &key, bool def) const {
+	std::string value;
 	if (!getKey(key, value))
 		return def;
 
@@ -352,8 +352,8 @@ bool ConfigManager::getBool(const UString &key, bool def) const {
 	return x;
 }
 
-int ConfigManager::getInt(const UString &key, int def) const {
-	UString value;
+int ConfigManager::getInt(const std::string &key, int def) const {
+	std::string value;
 	if (!getKey(key, value))
 		return def;
 
@@ -367,8 +367,8 @@ int ConfigManager::getInt(const UString &key, int def) const {
 	return x;
 }
 
-double ConfigManager::getDouble(const UString &key, double def) const {
-	UString value;
+double ConfigManager::getDouble(const std::string &key, double def) const {
+	std::string value;
 	if (!getKey(key, value))
 		return def;
 
@@ -382,14 +382,14 @@ double ConfigManager::getDouble(const UString &key, double def) const {
 	return x;
 }
 
-void ConfigManager::setKey(const UString &key, const UString &value, bool update) {
+void ConfigManager::setKey(const std::string &key, const std::string &value, bool update) {
 	// Commandline options always get overwritten
 	_domainCommandline->removeKey(key);
 
 	if (update) {
 		// Don't do anything if we only want to update a value and there's no change
 
-		UString current;
+		std::string current;
 		if (getKey(key, current))
 			if (current == value)
 				return;
@@ -404,23 +404,23 @@ void ConfigManager::setKey(const UString &key, const UString &value, bool update
 	setKey(_domainApp, key, value);
 }
 
-void ConfigManager::setString(const UString &key, const UString &value, bool update) {
+void ConfigManager::setString(const std::string &key, const std::string &value, bool update) {
 	setKey(key, value, update);
 }
 
-void ConfigManager::setBool(const UString &key, bool value, bool update) {
-	setKey(key, composeString(value), update);
+void ConfigManager::setBool(const std::string &key, bool value, bool update) {
+	setKey(key, composeString(value).toString(), update);
 }
 
-void ConfigManager::setInt(const UString &key, int value, bool update) {
-	setKey(key, composeString(value), update);
+void ConfigManager::setInt(const std::string &key, int value, bool update) {
+	setKey(key, composeString(value).toString(), update);
 }
 
-void ConfigManager::setDouble(const UString &key, double value, bool update) {
-	setKey(key, composeString(value), update);
+void ConfigManager::setDouble(const std::string &key, double value, bool update) {
+	setKey(key, composeString(value).toString(), update);
 }
 
-void ConfigManager::setKey(ConfigRealm realm, const UString &key, const UString &value) {
+void ConfigManager::setKey(ConfigRealm realm, const std::string &key, const std::string &value) {
 	if        (realm == kConfigRealmDefault) {
 
 		// If we're in a game, set the game defaults
@@ -438,20 +438,20 @@ void ConfigManager::setKey(ConfigRealm realm, const UString &key, const UString 
 	}
 }
 
-void ConfigManager::setString(ConfigRealm realm, const UString &key, const UString &value) {
+void ConfigManager::setString(ConfigRealm realm, const std::string &key, const std::string &value) {
 	setKey(realm, key, value);
 }
 
-void ConfigManager::setBool(ConfigRealm realm, const UString &key, bool value) {
-	setKey(realm, key, composeString(value));
+void ConfigManager::setBool(ConfigRealm realm, const std::string &key, bool value) {
+	setKey(realm, key, composeString(value).toString());
 }
 
-void ConfigManager::setInt(ConfigRealm realm, const UString &key, int value) {
-	setKey(realm, key, composeString(value));
+void ConfigManager::setInt(ConfigRealm realm, const std::string &key, int value) {
+	setKey(realm, key, composeString(value).toString());
 }
 
-void ConfigManager::setDouble(ConfigRealm realm, const UString &key, double value) {
-	setKey(realm, key, composeString(value));
+void ConfigManager::setDouble(ConfigRealm realm, const std::string &key, double value) {
+	setKey(realm, key, composeString(value).toString());
 }
 
 void ConfigManager::setDefaults() {
@@ -466,13 +466,13 @@ void ConfigManager::setDefaults() {
 	_changed = true;
 }
 
-bool ConfigManager::hasDefaultKey(const UString &key) const {
+bool ConfigManager::hasDefaultKey(const std::string &key) const {
 	return hasKey(_domainDefaultGame.get(), key) ||
 	       hasKey(_domainDefaultApp.get(), key);
 }
 
-UString ConfigManager::getDefaultKey(const UString &key) const {
-	UString value;
+std::string ConfigManager::getDefaultKey(const std::string &key) const {
+	std::string value;
 
 	if (getKey(_domainDefaultGame.get(), key, value))
 		return value;
@@ -482,56 +482,56 @@ UString ConfigManager::getDefaultKey(const UString &key) const {
 	throw Exception("No such default config key \"%s\"", key.c_str());
 }
 
-UString ConfigManager::getDefaultString(const UString &key) const {
+std::string ConfigManager::getDefaultString(const std::string &key) const {
 	return getDefaultKey(key);
 }
 
-bool ConfigManager::getDefaultBool(const UString &key) const {
+bool ConfigManager::getDefaultBool(const std::string &key) const {
 	bool x;
 	parseString(getDefaultKey(key), x);
 
 	return x;
 }
 
-int ConfigManager::getDefaultInt(const UString &key) const {
+int ConfigManager::getDefaultInt(const std::string &key) const {
 	int x;
 	parseString(getDefaultKey(key), x);
 
 	return x;
 }
 
-double ConfigManager::getDefaultDouble(const UString &key) const {
+double ConfigManager::getDefaultDouble(const std::string &key) const {
 	double x;
 	parseString(getDefaultKey(key), x);
 
 	return x;
 }
 
-void ConfigManager::setCommandlineKey(const UString &key, const UString &value) {
+void ConfigManager::setCommandlineKey(const std::string &key, const std::string &value) {
 	setKey(_domainCommandline.get(), key, value);
 }
 
-UString ConfigManager::getConfigFile() const {
+std::string ConfigManager::getConfigFile() const {
 	if (!_configFile.empty())
 		return _configFile;
 
 	return getDefaultConfigFile();
 }
 
-UString ConfigManager::getDefaultConfigFile() {
+std::string ConfigManager::getDefaultConfigFile() {
 	// By default, the config file is in the config directory
 	return FilePath::getConfigDirectory() + "/xoreos.conf";
 }
 
-bool ConfigManager::hasKey(const ConfigDomain *domain, const UString &key) const {
+bool ConfigManager::hasKey(const ConfigDomain *domain, const std::string &key) const {
 	return domain && domain->hasKey(key);
 }
 
-bool ConfigManager::getKey(const ConfigDomain *domain, const UString &key, UString &value) const {
+bool ConfigManager::getKey(const ConfigDomain *domain, const std::string &key, std::string &value) const {
 	return domain && domain->getKey(key, value);
 }
 
-bool ConfigManager::setKey(ConfigDomain *domain, const UString &key, const UString &value) {
+bool ConfigManager::setKey(ConfigDomain *domain, const std::string &key, const std::string &value) {
 	if (!domain)
 		return false;
 

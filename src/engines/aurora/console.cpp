@@ -1356,7 +1356,7 @@ void Console::cmdGetOption(const CommandLine &cl) {
 		return;
 	}
 
-	printf("\"%s\" = \"%s\"", args[0].c_str(), ConfigMan.getString(args[0]).c_str());
+	printf("\"%s\" = \"%s\"", args[0].c_str(), ConfigMan.getString(args[0].toString()).c_str());
 }
 
 void Console::cmdSetOption(const CommandLine &cl) {
@@ -1368,10 +1368,10 @@ void Console::cmdSetOption(const CommandLine &cl) {
 		return;
 	}
 
-	ConfigMan.setCommandlineKey(args[0], args[1]);
+	ConfigMan.setCommandlineKey(args[0].toString(), args[1].toString());
 	_engine->showFPS();
 
-	printf("\"%s\" = \"%s\"", args[0].c_str(), ConfigMan.getString(args[0]).c_str());
+	printf("\"%s\" = \"%s\"", args[0].c_str(), ConfigMan.getString(args[0].toString()).c_str());
 }
 
 void Console::cmdShowFPS(const CommandLine &cl) {
@@ -1380,7 +1380,7 @@ void Console::cmdShowFPS(const CommandLine &cl) {
 		return;
 	}
 
-	ConfigMan.setCommandlineKey("showfps", cl.args);
+	ConfigMan.setCommandlineKey("showfps", cl.args.toString());
 	_engine->showFPS();
 }
 
@@ -1426,12 +1426,12 @@ void Console::cmdSetLang(const CommandLine &cl) {
 	splitArguments(cl.args, args);
 
 	if (args.size() == 1) {
-		ConfigMan.setCommandlineKey("lang"     , args[0]);
-		ConfigMan.setCommandlineKey("langtext" , args[0]);
-		ConfigMan.setCommandlineKey("langvoice", args[0]);
+		ConfigMan.setCommandlineKey("lang"     , args[0].toString());
+		ConfigMan.setCommandlineKey("langtext" , args[0].toString());
+		ConfigMan.setCommandlineKey("langvoice", args[0].toString());
 	} else if (args.size() == 2) {
-		ConfigMan.setCommandlineKey("langtext" , args[0]);
-		ConfigMan.setCommandlineKey("langvoice", args[1]);
+		ConfigMan.setCommandlineKey("langtext" , args[0].toString());
+		ConfigMan.setCommandlineKey("langvoice", args[1].toString());
 	} else {
 		printCommandHelp(cl.cmd);
 		return;

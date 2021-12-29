@@ -28,11 +28,11 @@
 #define COMMON_CONFIGMAN_H
 
 #include <memory>
+#include <string>
 
 #include "src/common/types.h"
 #include "src/common/error.h"
 #include "src/common/singleton.h"
-#include "src/common/ustring.h"
 
 namespace Common {
 
@@ -55,10 +55,10 @@ public:
 	~ConfigManager();
 
 	/** Return the config file that's currently in use. */
-	UString getConfigFile() const;
+	std::string getConfigFile() const;
 
 	/** Set the config file to use. */
-	void setConfigFile(const UString &file = "");
+	void setConfigFile(const std::string &file = "");
 
 	/** Clear everything except the command line options. */
 	void clear();
@@ -85,69 +85,69 @@ public:
 	void create();
 
 	/** Find the game domain using this path. */
-	UString findGame(const UString &path);
+	std::string findGame(const std::string &path);
 	/** Create the game domain with this path and target. */
-	UString createGame(const UString &path, UString target = "");
+	std::string createGame(const std::string &path, std::string target = "");
 
 	/** Does the specified game domain exist? */
-	bool hasGame(const UString &gameID);
+	bool hasGame(const std::string &gameID);
 
 	/** Set the game domain to gameID. */
-	bool setGame(const UString &gameID = "");
+	bool setGame(const std::string &gameID = "");
 
 	/** Are we currently in a game? */
 	bool isInGame() const;
 
-	bool hasKey(const UString &key) const;
-	bool getKey(const UString &key, UString &value) const;
+	bool hasKey(const std::string &key) const;
+	bool getKey(const std::string &key, std::string &value) const;
 
 	// Specialized getters
-	UString getString(const UString &key) const;
-	bool    getBool  (const UString &key) const;
-	int     getInt   (const UString &key) const;
-	double  getDouble(const UString &key) const;
+	std::string getString(const std::string &key) const;
+	bool        getBool  (const std::string &key) const;
+	int         getInt   (const std::string &key) const;
+	double      getDouble(const std::string &key) const;
 
-	UString getString(const UString &key, const UString &def) const;
-	bool    getBool  (const UString &key,       bool     def) const;
-	int     getInt   (const UString &key,       int      def) const;
-	double  getDouble(const UString &key,       double   def) const;
+	std::string getString(const std::string &key, const std::string &def) const;
+	bool        getBool  (const std::string &key,       bool         def) const;
+	int         getInt   (const std::string &key,       int          def) const;
+	double      getDouble(const std::string &key,       double       def) const;
 
-	void setKey(const UString &key, const UString &value, bool update = false);
+	void setKey(const std::string &key, const std::string &value, bool update = false);
 
 	// Specialized setters
-	void setString(const UString &key, const UString &value, bool update = false);
-	void setBool  (const UString &key,       bool     value, bool update = false);
-	void setInt   (const UString &key,       int      value, bool update = false);
-	void setDouble(const UString &key,       double   value, bool update = false);
+	void setString(const std::string &key, const std::string &value, bool update = false);
+	void setBool  (const std::string &key,       bool         value, bool update = false);
+	void setInt   (const std::string &key,       int          value, bool update = false);
+	void setDouble(const std::string &key,       double       value, bool update = false);
 
 	/** Set a config value in a specific realm. */
-	void setKey(ConfigRealm realm, const UString &key, const UString &value);
+	void setKey(ConfigRealm realm, const std::string &key, const std::string &value);
 
 	// Specialized realm setters
-	void setString(ConfigRealm realm, const UString &key, const UString &value);
-	void setBool  (ConfigRealm realm, const UString &key,       bool     value);
-	void setInt   (ConfigRealm realm, const UString &key,       int      value);
-	void setDouble(ConfigRealm realm, const UString &key,       double   value);
+	void setString(ConfigRealm realm, const std::string &key, const std::string &value);
+	void setBool  (ConfigRealm realm, const std::string &key,       bool         value);
+	void setInt   (ConfigRealm realm, const std::string &key,       int          value);
+	void setDouble(ConfigRealm realm, const std::string &key,       double       value);
 
 	/** Overwrite the current config with the defaults. */
 	void setDefaults();
 
-	bool hasDefaultKey(const UString &key) const;
-	UString getDefaultKey(const UString &key) const;
+	bool hasDefaultKey(const std::string &key) const;
+	std::string getDefaultKey(const std::string &key) const;
 
 	// Specialized defaults getters
-	UString getDefaultString(const UString &key) const;
-	bool    getDefaultBool  (const UString &key) const;
-	int     getDefaultInt   (const UString &key) const;
-	double  getDefaultDouble(const UString &key) const;
+	std::string getDefaultString(const std::string &key) const;
+	bool        getDefaultBool  (const std::string &key) const;
+	int         getDefaultInt   (const std::string &key) const;
+	double      getDefaultDouble(const std::string &key) const;
 
 	/** Set a config value that came from the command line. */
-	void setCommandlineKey(const UString &key, const UString &value);
+	void setCommandlineKey(const std::string &key, const std::string &value);
 
 private:
 	static const char *kDomainApp; ///< The name of the application domain.
 
-	UString _configFile; ///< The config file to use.
+	std::string _configFile; ///< The config file to use.
 
 	bool _changed;
 
@@ -161,14 +161,14 @@ private:
 	ConfigDomain *_domainApp;  ///< Application domain, pointer into the config file.
 	ConfigDomain *_domainGame; ///< Game domain, pointer into the config file.
 
-	static UString getDefaultConfigFile();
+	static std::string getDefaultConfigFile();
 
-	UString createGameID(const UString &path);
+	std::string createGameID(const std::string &path);
 
 	// Helpers
-	bool hasKey(const ConfigDomain *domain, const UString &key) const;
-	bool getKey(const ConfigDomain *domain, const UString &key, UString &value) const;
-	bool setKey(ConfigDomain *domain, const UString &key, const UString &value);
+	bool hasKey(const ConfigDomain *domain, const std::string &key) const;
+	bool getKey(const ConfigDomain *domain, const std::string &key, std::string &value) const;
+	bool setKey(ConfigDomain *domain, const std::string &key, const std::string &value);
 };
 
 } // End of namespace Common

@@ -182,7 +182,7 @@ void DebugManager::setConfigToVerbosityLevels() {
 	if (!_changedConfig)
 		return;
 
-	UString debug;
+	std::string debug;
 
 	for (size_t i = 0; i < kDebugChannelCount; i++) {
 		if (_channels[i].level == 0)
@@ -191,7 +191,7 @@ void DebugManager::setConfigToVerbosityLevels() {
 		if (!debug.empty())
 			debug += ',';
 
-		debug += _channels[i].name + ":" + composeString(_channels[i].level);
+		debug += _channels[i].name.toString() + ":" + composeString(_channels[i].level).toString();
 	}
 
 	ConfigMan.setString("debug", debug, true);

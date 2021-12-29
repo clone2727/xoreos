@@ -123,7 +123,7 @@ const Common::UString &Game::getDefaultMenuMusic() const {
 void Game::collectModules() {
 	_modules.clear();
 
-	std::string moduleDir = ConfigMan.getString("KOTOR2_moduleDir").toString();
+	std::string moduleDir = ConfigMan.getString("KOTOR2_moduleDir");
 	if (moduleDir.empty())
 		return;
 

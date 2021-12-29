@@ -179,7 +179,7 @@ GTEST_TEST_F(ConfigManager, newSave) {
 	ConfigMan.setInt("width", 640);
 	ConfigMan.setInt("height", 480);
 
-	const Common::UString game1 = ConfigMan.createGame("/path/to/game1/");
+	const std::string game1 = ConfigMan.createGame("/path/to/game1/");
 
 	ConfigMan.setGame(game1);
 
@@ -188,7 +188,7 @@ GTEST_TEST_F(ConfigManager, newSave) {
 	ConfigMan.setInt("height", 600);
 	ConfigMan.setBool("fullscreen", true);
 
-	const Common::UString game2 = ConfigMan.createGame("/path/to/game2/");
+	const std::string game2 = ConfigMan.createGame("/path/to/game2/");
 
 	ConfigMan.setGame(game2);
 

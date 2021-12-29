@@ -153,7 +153,7 @@ void Game::refreshLocalized() {
 void Game::getCampaigns(std::vector<Common::UString> &campaigns) {
 	campaigns.clear();
 
-	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
+	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
 
 	for (const std::string& c : mmdFiles) {
 		if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(c), ".mmd"))
@@ -172,7 +172,7 @@ void Game::getCampaigns(std::vector<Common::UString> &campaigns) {
 void Game::getModules(std::vector<Common::UString> &modules) {
 	modules.clear();
 
-	const Common::FileList modFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
+	const Common::FileList modFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
 
 	for (const std::string& c : modFiles) {
 		if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(c), ".mod") &&

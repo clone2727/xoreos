@@ -56,9 +56,9 @@ void GameThread::init(const Common::UString &baseDir, const std::list<const Engi
 
 	// Get the game description from the config, or alternatively
 	// construct one from the game name and platform.
-	Common::UString description;
+	std::string description;
 	if (!ConfigMan.getKey("description", description))
-		description = _game->getGameName(true);
+		description = _game->getGameName(true).toString();
 
 	WindowMan.setWindowTitle(Common::UString(Version::getProjectName()) + " -- " + description);
 

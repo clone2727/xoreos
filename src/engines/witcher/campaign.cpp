@@ -139,7 +139,7 @@ void Campaign::loadModule(const Common::UString &module) {
 }
 
 Common::SeekableReadStream *Campaign::openMMD(const Common::UString &campaign) {
-	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
+	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
 
 	for (const std::string& c : mmdFiles) {
 		if (!Common::String::equalsIgnoreCase(Common::FilePath::getFile(c), campaign.toString() + ".mmd"))
@@ -152,7 +152,7 @@ Common::SeekableReadStream *Campaign::openMMD(const Common::UString &campaign) {
 }
 
 Common::UString Campaign::getDirectory(const Common::UString &campaign) {
-	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
+	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
 
 	for (const std::string& c : mmdFiles) {
 		if (!Common::String::equalsIgnoreCase(Common::FilePath::getFile(c), campaign.toString() + ".mmd"))

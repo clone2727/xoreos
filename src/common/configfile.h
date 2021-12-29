@@ -30,11 +30,11 @@
 #include <map>
 #include <list>
 #include <memory>
+#include <string>
 
 #include <boost/noncopyable.hpp>
 
-#include "src/common/ustring.h"
-#include "src/common/stringmap.h"
+#include "src/common/string.h"
 
 namespace Common {
 
@@ -46,34 +46,34 @@ class ConfigFile;
 /** Accessor for a domain (section) in a config file. */
 class ConfigDomain {
 public:
-	ConfigDomain(const UString &name);
+	ConfigDomain(const std::string &name);
 	~ConfigDomain();
 
-	const UString &getName() const;
+	const std::string &getName() const;
 
-	bool hasKey(const UString &key) const;
+	bool hasKey(const std::string &key) const;
 
-	bool getKey(const UString &key, UString &value) const;
+	bool getKey(const std::string &key, std::string &value) const;
 
 	// Specialized getters
-	UString getString(const UString &key, const UString &def = ""   ) const;
-	bool    getBool  (const UString &key,       bool     def = false) const;
-	int     getInt   (const UString &key,       int      def = 0    ) const;
-	uint    getUint  (const UString &key,       uint     def = 0    ) const;
-	double  getDouble(const UString &key,       double   def = 0.0  ) const;
+	std::string getString(const std::string &key, const std::string &def = ""   ) const;
+	bool        getBool  (const std::string &key,       bool         def = false) const;
+	int         getInt   (const std::string &key,       int          def = 0    ) const;
+	uint        getUint  (const std::string &key,       uint         def = 0    ) const;
+	double      getDouble(const std::string &key,       double       def = 0.0  ) const;
 
-	void setKey(const UString &key, const UString &value);
+	void setKey(const std::string &key, const std::string &value);
 
 	// Specialized setters
-	void setString(const UString &key, const UString &value);
-	void setBool  (const UString &key,       bool     value);
-	void setInt   (const UString &key,       int      value);
-	void setUint  (const UString &key,       uint     value);
-	void setDouble(const UString &key,       double   value);
+	void setString(const std::string &key, const std::string &value);
+	void setBool  (const std::string &key,       bool         value);
+	void setInt   (const std::string &key,       int          value);
+	void setUint  (const std::string &key,       uint         value);
+	void setDouble(const std::string &key,       double       value);
 
-	bool removeKey(const UString &key);
+	bool removeKey(const std::string &key);
 
-	bool renameKey(const UString &oldName, const UString &newName);
+	bool renameKey(const std::string &oldName, const std::string &newName);
 
 	/** Add the keys of another domain.
 	 *
@@ -83,21 +83,24 @@ public:
 	void set(const ConfigDomain &domain, bool clobber = true);
 
 private:
+	/** A string->string map, case insensitive. */
+	typedef std::map<std::string, std::string, String::iless> StringIMap;
+
 	/** A line in the config domain. */
 	struct Line {
 		StringIMap::const_iterator key; ///< Pointer to the key/value pair.
-		UString comment;                ///< Line comment.
+		std::string comment;                ///< Line comment.
 	};
 
 	typedef std::list<Line> LineList;
 
-	UString _name;
+	std::string _name;
 
 	LineList   _lines; ///< The lines of the config domain.
 	StringIMap _keys;  ///< The key/value pairs of the config domain.
 
-	UString _comment;  ///< Comment on the same line as the domain definition.
-	UString _prologue; ///< Comment directly above the domain.
+	std::string _comment;  ///< Comment on the same line as the domain definition.
+	std::string _prologue; ///< Comment directly above the domain.
 
 	friend class ConfigFile;
 };
@@ -123,7 +126,7 @@ public:
 	 * For that, it must only consist of letters, numbers, dashes and
 	 * underscores. In particular, "#", "=", "[", "]" are not valid!
 	 */
-	static bool isValidName(const UString &name);
+	static bool isValidName(const std::string &name);
 
 	/** Reset everything stored in this config file. */
 	void clear();
@@ -131,33 +134,33 @@ public:
 	void load(SeekableReadStream &stream);
 	void save(WriteStream &stream) const;
 
-	bool hasDomain(const UString &name) const;
+	bool hasDomain(const std::string &name) const;
 
 	const DomainList &getDomains() const;
 
-	ConfigDomain *getDomain(const UString &name);
-	const ConfigDomain *getDomain(const UString &name) const;
+	ConfigDomain *getDomain(const std::string &name);
+	const ConfigDomain *getDomain(const std::string &name) const;
 
-	ConfigDomain *addDomain(const UString &name);
+	ConfigDomain *addDomain(const std::string &name);
 
-	bool removeDomain(const UString &name);
+	bool removeDomain(const std::string &name);
 
-	bool renameDomain(const UString &oldName, const UString &newName);
+	bool renameDomain(const std::string &oldName, const std::string &newName);
 
 private:
-	typedef std::map<UString, ConfigDomain *, UString::iless> DomainMap;
+	typedef std::map<std::string, ConfigDomain *, Common::String::iless> DomainMap;
 
 	DomainList _domainList; ///< List of domains in order.
 	DomainMap  _domainMap;  ///< Domains indexed by name.
 
-	UString _prologue; ///< Comments on top of the file.
-	UString _epilogue; ///< Comments at the bottom of the file.
+	std::string _prologue; ///< Comments on top of the file.
+	std::string _epilogue; ///< Comments at the bottom of the file.
 
 	// Loading helpers
-	void parseConfigLine(const UString &line, UString &domainName,
-			UString &key, UString &value, UString &comment, int lineNumber);
-	void addDomainKey(ConfigDomain &domain, const UString &key,
-		const UString &value, const UString &comment, int lineNumber);
+	void parseConfigLine(const std::string &line, std::string &domainName,
+			std::string &key, std::string &value, std::string &comment, int lineNumber);
+	void addDomainKey(ConfigDomain &domain, const std::string &key,
+		const std::string &value, const std::string &comment, int lineNumber);
 	void addDomain(ConfigDomain *domain, int lineNumber);
 };
 

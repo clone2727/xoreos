@@ -323,7 +323,7 @@ void Campaign::replaceCampaign() {
 }
 
 Common::UString Campaign::getDirectory(const Common::UString &campaign, bool relative) {
-	const std::string campaignsDir = ConfigMan.getString("NWN2_campaignDir").toString();
+	const std::string campaignsDir = ConfigMan.getString("NWN2_campaignDir");
 	const std::string campaignDir  = Common::FilePath::findSubDirectory(campaignsDir, campaign.toString(), true);
 
 	if (!relative)

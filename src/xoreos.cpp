@@ -115,7 +115,7 @@ int main(int argc, char **argv) {
 	}
 
 	// Check the requested target
-	if (target.empty() || !ConfigMan.hasGame(target)) {
+	if (target.empty() || !ConfigMan.hasGame(target.toString())) {
 		Common::UString path = ConfigMan.getString("path", "");
 		if (path.empty()) {
 			if (ConfigMan.getBool("listdebug", false)) {
@@ -128,14 +128,14 @@ int main(int argc, char **argv) {
 
 		bool useExisting = false;
 		if (target.empty()) {
-			target = ConfigMan.findGame(path);
+			target = ConfigMan.findGame(path.toString());
 			if (!target.empty()) {
 				warning("No target specified, but found a target with a matching path");
 				useExisting = true;
 			}
 		}
 
-		target = ConfigMan.createGame(path, target);
+		target = ConfigMan.createGame(path.toString(), target.toString());
 		if (target.empty())
 			error("Failed creating a new config target for the game");
 
@@ -143,7 +143,7 @@ int main(int argc, char **argv) {
 			warning("Creating a new target for this game");
 	}
 
-	if (!ConfigMan.setGame(target) || !ConfigMan.isInGame())
+	if (!ConfigMan.setGame(target.toString()) || !ConfigMan.isInGame())
 		error("No target \"%s\" in the config file", target.c_str());
 
 	/* Open the log file.

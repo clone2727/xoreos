@@ -116,25 +116,25 @@ Sound::ChannelHandle playSound(const Common::UString &sound, Sound::SoundType so
 }
 
 void checkConfigInt(const Common::UString &key, int min, int max) {
-	const int def = ConfigMan.getDefaultInt(key);
+	const int def = ConfigMan.getDefaultInt(key.toString());
 
-	const int value = ConfigMan.getInt(key, def);
+	const int value = ConfigMan.getInt(key.toString(), def);
 	if ((value >= min) && (value <= max))
 		return;
 
 	warning("Config \"%s\" has invalid value (%d), resetting to default (%d)", key.c_str(), value, def);
-	ConfigMan.setInt(key, def);
+	ConfigMan.setInt(key.toString(), def);
 }
 
 void checkConfigDouble(const Common::UString &key, double min, double max) {
-	const double def = ConfigMan.getDefaultDouble(key);
+	const double def = ConfigMan.getDefaultDouble(key.toString());
 
-	const double value = ConfigMan.getDouble(key, def);
+	const double value = ConfigMan.getDouble(key.toString(), def);
 	if ((value >= min) && (value <= max))
 		return;
 
 	warning("Config \"%s\" has invalid value (%lf), resetting to default (%lf)", key.c_str(), value, def);
-	ConfigMan.setDouble(key, def);
+	ConfigMan.setDouble(key.toString(), def);
 }
 
 bool longDelay(uint32_t ms) {

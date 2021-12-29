@@ -127,7 +127,7 @@ static Common::UString convertShortToLongOption(uint32_t shortOption) {
 
 static bool setOption(Common::UString &key, const Common::UString &value) {
 	if (key.equalsIgnoreCase("config")) {
-		ConfigMan.setConfigFile(value);
+		ConfigMan.setConfigFile(value.toString());
 		if (!ConfigMan.load()) {
 			if (!ConfigMan.fileExists())
 				warning("No such config file \"%s\"", value.c_str());
@@ -138,7 +138,7 @@ static bool setOption(Common::UString &key, const Common::UString &value) {
 		return true;
 	}
 
-	ConfigMan.setCommandlineKey(key, value);
+	ConfigMan.setCommandlineKey(key.toString(), value.toString());
 	key.clear();
 	return true;
 }

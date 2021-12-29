@@ -129,7 +129,7 @@ void SaveLoadMenu::callbackKeyInput(const Events::Key &key, const Events::EventT
 
 void SaveLoadMenu::addSavedGameItems(Odyssey::WidgetListBox *listBox) {
 	Common::FileList dirs;
-	std::string savesDir = Common::FilePath::normalize(ConfigMan.getString("path").toString() + "/saves");
+	std::string savesDir = Common::FilePath::normalize(ConfigMan.getString("path") + "/saves");
 	dirs.addSubDirectories(savesDir);
 	Common::UString slotTextFormat = TalkMan.getString(1594);
 

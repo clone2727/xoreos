@@ -544,7 +544,7 @@ Common::UString Module::getDescription(const Common::UString &module) {
 }
 
 Common::UString Module::findModule(const Common::UString &module, bool relative) {
-	const Common::FileList modFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
+	const Common::FileList modFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
 
 	for (const std::string& m : modFiles) {
 		if (!Common::String::equalsIgnoreCase(Common::FilePath::getFile(m), module.toString() + ".mod") &&

@@ -103,7 +103,7 @@ void AreaLayout::updateCamera() {
 	if (!current)
 		return;
 
-	Common::ConfigDomain *roomProps = _art.getDomain(current->getResRef());
+	Common::ConfigDomain *roomProps = _art.getDomain(current->getResRef().toString());
 	if (!roomProps)
 		return;
 
@@ -219,7 +219,7 @@ void AreaLayout::loadRooms() {
 Room *AreaLayout::currentRoom() const {
 	for (auto &room : _rooms) {
 		if (room->isWalkable()) {
-			const Common::ConfigDomain *roomProps = _art.getDomain(room->getResRef());
+			const Common::ConfigDomain *roomProps = _art.getDomain(room->getResRef().toString());
 			if (!roomProps)
 				continue;
 

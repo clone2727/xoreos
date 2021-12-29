@@ -40,21 +40,21 @@
 
 namespace Common {
 
-ConfigDomain::ConfigDomain(const UString &name) : _name(name) {
+ConfigDomain::ConfigDomain(const std::string &name) : _name(name) {
 }
 
 ConfigDomain::~ConfigDomain() {
 }
 
-const UString &ConfigDomain::getName() const {
+const std::string &ConfigDomain::getName() const {
 	return _name;
 }
 
-bool ConfigDomain::hasKey(const UString &key) const {
+bool ConfigDomain::hasKey(const std::string &key) const {
 	return _keys.find(key) != _keys.end();
 }
 
-bool ConfigDomain::getKey(const UString &key, UString &value) const {
+bool ConfigDomain::getKey(const std::string &key, std::string &value) const {
 	StringIMap::const_iterator k = _keys.find(key);
 	if (k == _keys.end())
 		return false;
@@ -63,16 +63,16 @@ bool ConfigDomain::getKey(const UString &key, UString &value) const {
 	return true;
 }
 
-UString ConfigDomain::getString(const UString &key, const UString &def) const {
-	UString value;
+std::string ConfigDomain::getString(const std::string &key, const std::string &def) const {
+	std::string value;
 	if (!getKey(key, value))
 		return def;
 
 	return value;
 }
 
-bool ConfigDomain::getBool(const UString &key, bool def) const {
-	UString value;
+bool ConfigDomain::getBool(const std::string &key, bool def) const {
+	std::string value;
 	if (!getKey(key, value))
 		return def;
 
@@ -86,8 +86,8 @@ bool ConfigDomain::getBool(const UString &key, bool def) const {
 	return x;
 }
 
-int ConfigDomain::getInt(const UString &key, int def) const {
-	UString value;
+int ConfigDomain::getInt(const std::string &key, int def) const {
+	std::string value;
 	if (!getKey(key, value))
 		return def;
 
@@ -101,8 +101,8 @@ int ConfigDomain::getInt(const UString &key, int def) const {
 	return x;
 }
 
-uint ConfigDomain::getUint(const UString &key, uint def) const {
-	UString value;
+uint ConfigDomain::getUint(const std::string &key, uint def) const {
+	std::string value;
 	if (!getKey(key, value))
 		return def;
 
@@ -116,8 +116,8 @@ uint ConfigDomain::getUint(const UString &key, uint def) const {
 	return x;
 }
 
-double ConfigDomain::getDouble(const UString &key, double def) const {
-	UString value;
+double ConfigDomain::getDouble(const std::string &key, double def) const {
+	std::string value;
 	if (!getKey(key, value))
 		return def;
 
@@ -131,7 +131,7 @@ double ConfigDomain::getDouble(const UString &key, double def) const {
 	return x;
 }
 
-void ConfigDomain::setKey(const UString &key, const UString &value) {
+void ConfigDomain::setKey(const std::string &key, const std::string &value) {
 	StringIMap::iterator k = _keys.find(key);
 	if (k != _keys.end()) {
 		// Key already exists in the domain, replace the value
@@ -149,27 +149,27 @@ void ConfigDomain::setKey(const UString &key, const UString &value) {
 	_lines.back().key = result.first;
 }
 
-void ConfigDomain::setString(const UString &key, const UString &value) {
+void ConfigDomain::setString(const std::string &key, const std::string &value) {
 	setKey(key, value);
 }
 
-void ConfigDomain::setBool(const UString &key, bool value) {
-	setKey(key, composeString(value));
+void ConfigDomain::setBool(const std::string &key, bool value) {
+	setKey(key, composeString(value).toString());
 }
 
-void ConfigDomain::setInt(const UString &key, int value) {
-	setKey(key, composeString(value));
+void ConfigDomain::setInt(const std::string &key, int value) {
+	setKey(key, composeString(value).toString());
 }
 
-void ConfigDomain::setUint(const UString &key, uint value) {
-	setKey(key, composeString(value));
+void ConfigDomain::setUint(const std::string &key, uint value) {
+	setKey(key, composeString(value).toString());
 }
 
-void ConfigDomain::setDouble(const UString &key, double value) {
-	setKey(key, composeString(value));
+void ConfigDomain::setDouble(const std::string &key, double value) {
+	setKey(key, composeString(value).toString());
 }
 
-bool ConfigDomain::removeKey(const UString &key) {
+bool ConfigDomain::removeKey(const std::string &key) {
 	StringIMap::iterator k = _keys.find(key);
 	if (k == _keys.end())
 		// Key doesn't exist, can't remove
@@ -195,7 +195,7 @@ bool ConfigDomain::removeKey(const UString &key) {
 	return true;
 }
 
-bool ConfigDomain::renameKey(const UString &oldName, const UString &newName) {
+bool ConfigDomain::renameKey(const std::string &oldName, const std::string &newName) {
 	StringIMap::iterator k = _keys.find(oldName);
 	if (k == _keys.end())
 		// Old name doesn't exist
@@ -215,7 +215,7 @@ bool ConfigDomain::renameKey(const UString &oldName, const UString &newName) {
 	assert(line != _lines.end());
 
 	// Get the value
-	UString value = k->second;
+	std::string value = k->second;
 
 	// Remove from the map
 	_keys.erase(k);
@@ -263,8 +263,8 @@ ConfigFile::ConfigFile() {
 ConfigFile::~ConfigFile() {
 }
 
-bool ConfigFile::isValidName(const UString &name) {
-	for (UString::iterator it = name.begin(); it != name.end(); ++it) {
+bool ConfigFile::isValidName(const std::string &name) {
+	for (std::string::const_iterator it = name.begin(); it != name.end(); ++it) {
 		uint32_t c = *it;
 
 		if (Common::String::isASCII(c) &&
@@ -284,7 +284,7 @@ void ConfigFile::clear() {
 }
 
 void ConfigFile::load(SeekableReadStream &stream) {
-	UString comment;
+	std::string comment;
 
 	std::unique_ptr<ConfigDomain> domain;
 
@@ -294,11 +294,11 @@ void ConfigFile::load(SeekableReadStream &stream) {
 		lineNumber++;
 
 		// Read a line
-		UString line = readStringLine(stream, kEncodingUTF8);
+		std::string line = readStringLine(stream, kEncodingUTF8);
 
 		// Parse it
-		UString domainName;
-		UString key, value, lineComment;
+		std::string domainName;
+		std::string key, value, lineComment;
 		parseConfigLine(line, domainName, key, value, lineComment, lineNumber);
 
 		if (!domainName.empty()) {
@@ -380,8 +380,8 @@ void ConfigFile::load(SeekableReadStream &stream) {
 		_epilogue = comment;
 }
 
-void ConfigFile::addDomainKey(ConfigDomain &domain, const UString &key,
-		const UString &value, const UString &comment, int lineNumber) {
+void ConfigFile::addDomainKey(ConfigDomain &domain, const std::string &key,
+		const std::string &value, const std::string &comment, int lineNumber) {
 
 	// Create new line
 	domain._lines.push_back(ConfigDomain::Line());
@@ -392,7 +392,7 @@ void ConfigFile::addDomainKey(ConfigDomain &domain, const UString &key,
 
 	if (!key.empty()) {
 		// We have a key/value pair, add it to the map
-		std::pair<StringIMap::iterator, bool> result =
+		std::pair<ConfigDomain::StringIMap::iterator, bool> result =
 			domain._keys.insert(std::make_pair(key, value));
 
 		if (!result.second)
@@ -421,13 +421,13 @@ void ConfigFile::addDomain(ConfigDomain *domain, int lineNumber) {
 	_domainMap.insert(std::make_pair(domain->_name, domain));
 }
 
-void ConfigFile::parseConfigLine(const UString &line, UString &domainName,
-		UString &key, UString &value, UString &comment, int lineNumber) {
+void ConfigFile::parseConfigLine(const std::string &line, std::string &domainName,
+		std::string &key, std::string &value, std::string &comment, int lineNumber) {
 
 	bool hasComment = false;
 
 	int state = 0;
-	for (UString::iterator l = line.begin(); l != line.end(); ++l) {
+	for (std::string::const_iterator l = line.begin(); l != line.end(); ++l) {
 		uint32_t c = *l;
 
 		if (state == 1) {
@@ -474,9 +474,9 @@ void ConfigFile::parseConfigLine(const UString &line, UString &domainName,
 		throw Exception("Missing ']' (line %d)", lineNumber);
 
 	// Remove excess whitespace
-	boost::trim(key.getString());
-	boost::trim(value.getString());
-	boost::trim(comment.getString());
+	boost::trim(key);
+	boost::trim(value);
+	boost::trim(comment);
 
 	// Read the comment character #
 	if (hasComment)
@@ -551,7 +551,7 @@ void ConfigFile::save(WriteStream &stream) const {
 	stream.flush();
 }
 
-bool ConfigFile::hasDomain(const UString &name) const {
+bool ConfigFile::hasDomain(const std::string &name) const {
 	return _domainMap.find(name) != _domainMap.end();
 }
 
@@ -559,7 +559,7 @@ const ConfigFile::DomainList &ConfigFile::getDomains() const {
 	return _domainList;
 }
 
-ConfigDomain *ConfigFile::getDomain(const UString &name) {
+ConfigDomain *ConfigFile::getDomain(const std::string &name) {
 	DomainMap::iterator domain = _domainMap.find(name);
 	if (domain != _domainMap.end())
 		return domain->second;
@@ -567,7 +567,7 @@ ConfigDomain *ConfigFile::getDomain(const UString &name) {
 	return 0;
 }
 
-const ConfigDomain *ConfigFile::getDomain(const UString &name) const {
+const ConfigDomain *ConfigFile::getDomain(const std::string &name) const {
 	DomainMap::const_iterator domain = _domainMap.find(name);
 	if (domain != _domainMap.end())
 		return domain->second;
@@ -575,7 +575,7 @@ const ConfigDomain *ConfigFile::getDomain(const UString &name) const {
 	return 0;
 }
 
-ConfigDomain *ConfigFile::addDomain(const UString &name) {
+ConfigDomain *ConfigFile::addDomain(const std::string &name) {
 	ConfigDomain *domain = getDomain(name);
 	if (domain)
 		// A domain with this name already exists, return that one then
@@ -588,7 +588,7 @@ ConfigDomain *ConfigFile::addDomain(const UString &name) {
 	return _domainList.back().get();
 }
 
-bool ConfigFile::removeDomain(const UString &name) {
+bool ConfigFile::removeDomain(const std::string &name) {
 	DomainMap::iterator domain = _domainMap.find(name);
 	if (domain == _domainMap.end())
 		// Domain doesn't exist, can't remove
@@ -603,7 +603,7 @@ bool ConfigFile::removeDomain(const UString &name) {
 	return true;
 }
 
-bool ConfigFile::renameDomain(const UString &oldName, const UString &newName) {
+bool ConfigFile::renameDomain(const std::string &oldName, const std::string &newName) {
 	DomainMap::iterator domain = _domainMap.find(oldName);
 	if (domain == _domainMap.end())
 		// Old name doesn't exist

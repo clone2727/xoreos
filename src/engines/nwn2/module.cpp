@@ -581,7 +581,7 @@ void Module::delayScript(const Common::UString &script,
 
 Common::UString Module::getName(const Common::UString &module) {
 	try {
-		const Common::FileList modules(ConfigMan.getString("NWN2_moduleDir").toString());
+		const Common::FileList modules(ConfigMan.getString("NWN2_moduleDir"));
 
 		const Aurora::ERFFile mod(new Common::ReadFile(modules.findFirst(module.toString() + ".mod", true)));
 		const uint32_t ifoIndex = mod.findResource("module", Aurora::kFileTypeIFO);
@@ -598,7 +598,7 @@ Common::UString Module::getName(const Common::UString &module) {
 
 Common::UString Module::getDescription(const Common::UString &module) {
 	try {
-		const Common::FileList modules(ConfigMan.getString("NWN2_moduleDir").toString());
+		const Common::FileList modules(ConfigMan.getString("NWN2_moduleDir"));
 
 		const Aurora::ERFFile mod(new Common::ReadFile(modules.findFirst(module.toString() + ".mod", true)));
 		const uint32_t ifoIndex = mod.findResource("module", Aurora::kFileTypeIFO);

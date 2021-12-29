@@ -139,7 +139,7 @@ void Game::stopMusic() {
 void Game::getCampaigns(std::vector<Common::UString> &campaigns) {
 	campaigns.clear();
 
-	const std::string directory = ConfigMan.getString("NWN2_campaignDir").toString();
+	const std::string directory = ConfigMan.getString("NWN2_campaignDir");
 
 	const Common::FileList camFiles(directory, -1);
 
@@ -160,7 +160,7 @@ void Game::getCampaigns(std::vector<Common::UString> &campaigns) {
 void Game::getModules(std::vector<Common::UString> &modules) {
 	modules.clear();
 
-	const std::string directory = ConfigMan.getString("NWN2_moduleDir").toString();
+	const std::string directory = ConfigMan.getString("NWN2_moduleDir");
 
 	const Common::FileList modFiles(directory);
 
@@ -177,7 +177,7 @@ void Game::getModules(std::vector<Common::UString> &modules) {
 void Game::getCharacters(std::vector<Common::UString> &characters, bool local) {
 	characters.clear();
 
-	std::string pcDir = ConfigMan.getString(local ? "NWN2_localPCDir" : "NWN2_serverPCDir").toString();
+	std::string pcDir = ConfigMan.getString(local ? "NWN2_localPCDir" : "NWN2_serverPCDir");
 	if (pcDir.empty())
 		return;
 

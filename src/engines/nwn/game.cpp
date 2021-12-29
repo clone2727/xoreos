@@ -190,7 +190,7 @@ void Game::mainMenu(bool playStartSound, bool showLegal) {
 void Game::getCharacters(std::vector<Common::UString> &characters, bool local) {
 	characters.clear();
 
-	std::string pcDir = ConfigMan.getString(local ? "NWN_localPCDir" : "NWN_serverPCDir").toString();
+	std::string pcDir = ConfigMan.getString(local ? "NWN_localPCDir" : "NWN_serverPCDir");
 	if (pcDir.empty())
 		return;
 
@@ -210,7 +210,7 @@ void Game::getCharacters(std::vector<Common::UString> &characters, bool local) {
 void Game::getModules(std::vector<Common::UString> &modules) {
 	modules.clear();
 
-	std::string moduleDir = ConfigMan.getString("NWN_extraModuleDir").toString();
+	std::string moduleDir = ConfigMan.getString("NWN_extraModuleDir");
 	if (moduleDir.empty())
 		return;
 
@@ -230,7 +230,7 @@ void Game::getModules(std::vector<Common::UString> &modules) {
 void Game::getPremiumModules(std::vector<Common::UString> &modules) {
 	modules.clear();
 
-	Common::FileList mods(ConfigMan.getString("NWN_campaignDir").toString());
+	Common::FileList mods(ConfigMan.getString("NWN_campaignDir"));
 
 	for (const std::string &m : mods)
 		if (isPremiumModule(m))
