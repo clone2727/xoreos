@@ -25,7 +25,6 @@
 #include <cstring>
 
 #include "src/common/md5.h"
-#include "src/common/ustring.h"
 #include "src/common/readstream.h"
 
 namespace Common {
@@ -336,8 +335,8 @@ void hashMD5(const byte *data, size_t dataLength, std::vector<byte> &digest) {
 	md5Final(&digest[0], ctx);
 }
 
-void hashMD5(const UString &string, std::vector<byte> &digest) {
-	hashMD5(reinterpret_cast<const byte *>(string.c_str()), std::strlen(string.c_str()), digest);
+void hashMD5(const std::string &string, std::vector<byte> &digest) {
+	hashMD5(reinterpret_cast<const byte *>(string.c_str()), string.size(), digest);
 }
 
 void hashMD5(const std::vector<byte> &data, std::vector<byte> &digest) {
@@ -365,8 +364,8 @@ bool compareMD5Digest(const byte *data, size_t dataLength, const std::vector<byt
 	return std::memcmp(&digest[0], &newDigest[0], kMD5Length) == 0;
 }
 
-bool compareMD5Digest(const UString &string, const std::vector<byte> &digest) {
-	return compareMD5Digest(reinterpret_cast<const byte *>(string.c_str()), std::strlen(string.c_str()), digest);
+bool compareMD5Digest(const std::string &string, const std::vector<byte> &digest) {
+	return compareMD5Digest(reinterpret_cast<const byte *>(string.c_str()), string.size(), digest);
 }
 
 bool compareMD5Digest(const std::vector<byte> &data, const std::vector<byte> &digest) {

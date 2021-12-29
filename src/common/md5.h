@@ -25,13 +25,13 @@
 #ifndef COMMON_MD5_H
 #define COMMON_MD5_H
 
+#include <string>
 #include <vector>
 
 #include "src/common/types.h"
 
 namespace Common {
 
-class UString;
 class ReadStream;
 
 /** The length of an MD5 digest in bytes. */
@@ -42,7 +42,7 @@ void hashMD5(ReadStream &stream, std::vector<byte> &digest);
 /** Hash the data into an MD5 digest of 16 bytes. */
 void hashMD5(const byte *data, size_t dataLength, std::vector<byte> &digest);
 /** Hash the string into an MD5 digest of 16 bytes. */
-void hashMD5(const UString &string, std::vector<byte> &digest);
+void hashMD5(const std::string &string, std::vector<byte> &digest);
 /** Hash the array of data into an MD5 digest of 16 bytes. */
 void hashMD5(const std::vector<byte> &data, std::vector<byte> &digest);
 
@@ -51,7 +51,7 @@ bool compareMD5Digest(ReadStream &stream, const std::vector<byte> &digest);
 /** Hash the array of data and compare the digests, returning true if they match. */
 bool compareMD5Digest(const byte *data, size_t dataLength, const std::vector<byte> &digest);
 /** Hash the string and compare the digests, returning true if they match. */
-bool compareMD5Digest(const UString &string, const std::vector<byte> &digest);
+bool compareMD5Digest(const std::string &string, const std::vector<byte> &digest);
 /** Hash the array of data and compare the digests, returning true if they match. */
 bool compareMD5Digest(const std::vector<byte> &data, const std::vector<byte> &digest);
 
