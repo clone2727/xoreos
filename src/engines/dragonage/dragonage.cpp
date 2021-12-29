@@ -92,8 +92,8 @@ bool DragonAgeEngine::detectLanguages(Aurora::GameID UNUSED(game), const Common:
                                       Aurora::Platform UNUSED(platform),
                                       std::vector<Aurora::Language> &languages) const {
 	try {
-		Common::UString tlkDir =
-			Common::FilePath::findSubDirectory(target, "packages/core/data/talktables", true);
+		std::string tlkDir =
+			Common::FilePath::findSubDirectory(target.toString(), "packages/core/data/talktables", true);
 
 		if (tlkDir.empty())
 			return true;
@@ -103,7 +103,7 @@ bool DragonAgeEngine::detectLanguages(Aurora::GameID UNUSED(game), const Common:
 			return true;
 
 		for (size_t i = 0; i < Aurora::kLanguageMAX; i++) {
-			Common::UString langStr = getLanguageString((Aurora::Language) i);
+			std::string langStr = getLanguageString((Aurora::Language) i).toString();
 			if (langStr.empty())
 				continue;
 

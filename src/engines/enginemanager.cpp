@@ -116,19 +116,19 @@ void GameInstanceEngine::reset() {
 }
 
 bool GameInstanceEngine::probe(const std::list<const EngineProbe *> &probes) {
-	if (Common::FilePath::isDirectory(_target)) {
+	if (Common::FilePath::isDirectory(_target.toString())) {
 		// Try to probe from that directory
 
 		Common::FileList rootFiles;
 
-		if (!rootFiles.addDirectory(_target))
+		if (!rootFiles.addDirectory(_target.toString()))
 			// Fatal: can't read the directory
 			return false;
 
 		return probe(rootFiles, probes);
 	}
 
-	if (Common::FilePath::isRegularFile(_target)) {
+	if (Common::FilePath::isRegularFile(_target.toString())) {
 		// Try to probe from that file
 
 		Common::ReadFile file;

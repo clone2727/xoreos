@@ -71,10 +71,10 @@ bool NWNEngine::detectLanguages(Aurora::GameID UNUSED(game), const Common::UStri
                                 std::vector<Aurora::Language> &languages) const {
 	try {
 		Common::FileList files;
-		if (!files.addDirectory(target))
+		if (!files.addDirectory(target.toString()))
 			return true;
 
-		Common::UString tlk = files.findFirst("dialog.tlk", true);
+		std::string tlk = files.findFirst("dialog.tlk", true);
 		if (tlk.empty())
 			return true;
 
@@ -437,13 +437,13 @@ void NWNEngine::initGameConfig() {
 	ConfigMan.setBool(Common::kConfigRealmGameTemp, "NWN_hasXP3", _hasXP3);
 
 	ConfigMan.setString(Common::kConfigRealmGameTemp, "NWN_extraModuleDir",
-		Common::FilePath::findSubDirectory(_target, "modules", true));
+		Common::FilePath::findSubDirectory(_target.toString(), "modules", true));
 	ConfigMan.setString(Common::kConfigRealmGameTemp, "NWN_campaignDir",
-		Common::FilePath::findSubDirectory(_target, "nwm", true));
+		Common::FilePath::findSubDirectory(_target.toString(), "nwm", true));
 	ConfigMan.setString(Common::kConfigRealmGameTemp, "NWN_localPCDir",
-		Common::FilePath::findSubDirectory(_target, "localvault", true));
+		Common::FilePath::findSubDirectory(_target.toString(), "localvault", true));
 	ConfigMan.setString(Common::kConfigRealmGameTemp, "NWN_serverPCDir",
-		Common::FilePath::findSubDirectory(_target, "servervault", true));
+		Common::FilePath::findSubDirectory(_target.toString(), "servervault", true));
 
 	TokenMan.set("<StartCheck>"    , "<cFF0000FF>");
 	TokenMan.set("<StartAction>"   , "<c00FF00FF>");

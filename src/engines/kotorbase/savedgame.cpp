@@ -46,14 +46,14 @@ SavedGame::~SavedGame() {
 }
 
 void SavedGame::load(const Common::UString &dir, bool loadSav) {
-	Common::UString nfoPath(Common::FilePath::normalize(dir + "/savenfo.res"));
+	Common::UString nfoPath(Common::FilePath::normalize(dir.toString() + "/savenfo.res"));
 	Common::ReadFile *nfoFile = new Common::ReadFile(nfoPath);
 	Aurora::GFF3File nfoGff(nfoFile);
 
 	fillFromNFO(nfoGff);
 
 	if (loadSav) {
-		Common::UString savPath(Common::FilePath::normalize(dir + "/SAVEGAME.sav"));
+		std::string savPath(Common::FilePath::normalize(dir.toString() + "/SAVEGAME.sav"));
 		Common::ReadFile *savFile = new Common::ReadFile(savPath);
 		Aurora::ERFFile savErf(savFile);
 		fillFromSAV(savErf, _moduleName);

@@ -38,7 +38,7 @@ boost::filesystem::path kDirectoryPath;
 boost::filesystem::path kFilename, kFilePath;
 boost::filesystem::path kFilenameFake, kFilePathFake;
 
-Common::UString kFilenameGlob, kFilenameFakeGlob;
+std::string kFilenameGlob, kFilenameFakeGlob;
 
 class FileList: public ::testing::Test {
 protected:

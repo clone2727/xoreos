@@ -127,19 +127,19 @@ const Common::UString &Game::getDefaultMenuMusic() const {
 void Game::collectModules() {
 	_modules.clear();
 
-	Common::UString moduleDir = ConfigMan.getString("KOTOR_moduleDir");
+	std::string moduleDir = ConfigMan.getString("KOTOR_moduleDir").toString();
 	if (moduleDir.empty())
 		return;
 
 	Common::FileList mods;
 	mods.addDirectory(moduleDir);
 
-	for (Common::FileList::const_iterator m = mods.begin(); m != mods.end(); ++m) {
-		Common::UString file = m->toLower();
+	for (const std::string& m : mods) {
+		Common::UString file = Common::UString(m).toLower();
 		if (!file.endsWith("_s.rim"))
 			continue;
 
-		file = Common::FilePath::getStem(file);
+		file = Common::FilePath::getStem(file.toString());
 		file.truncate(file.size() - Common::UString("_s").size());
 
 		_modules.push_back(file);

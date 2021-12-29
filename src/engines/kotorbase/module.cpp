@@ -1008,9 +1008,9 @@ Common::UString Module::getName(const Common::UString &module, const Common::USt
 	 */
 
 	try {
-		const Common::FileList modules(ConfigMan.getString(moduleDirOptionName));
+		const Common::FileList modules(ConfigMan.getString(moduleDirOptionName).toString());
 
-		const Aurora::RIMFile rim(new Common::ReadFile(modules.findFirst(module + ".rim", true)));
+		const Aurora::RIMFile rim(new Common::ReadFile(modules.findFirst(module.toString() + ".rim", true)));
 		const uint32_t ifoIndex = rim.findResource("module", Aurora::kFileTypeIFO);
 
 		const Aurora::GFF3File ifo(rim.getResource(ifoIndex), MKTAG('I', 'F', 'O', ' '));

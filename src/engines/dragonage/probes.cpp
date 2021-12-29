@@ -85,7 +85,7 @@ public:
 		/* If we find the Xbox executable and a Dragon Age specific file,
 		 * this should be a valid path. */
 		if (rootFiles.contains("default.xex", true) &&
-			Common::FileList(Common::FilePath::findSubDirectory(directory, "modules/single player", true)).contains("singleplayer.cif", true))
+			Common::FileList(Common::FilePath::findSubDirectory(directory.toString(), "modules/single player", true)).contains("singleplayer.cif", true))
 			return true;
 
 		return false;

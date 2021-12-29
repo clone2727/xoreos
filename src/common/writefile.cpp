@@ -51,7 +51,7 @@ WriteFile::~WriteFile() {
 bool WriteFile::open(const UString &fileName) {
 	close();
 
-	UString path = FilePath::normalize(fileName);
+	std::string path = FilePath::normalize(fileName.toString());
 	if (path.empty())
 		return false;
 

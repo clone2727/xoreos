@@ -70,7 +70,7 @@ void ConfigManager::clearCommandline() {
 }
 
 bool ConfigManager::fileExists() const {
-	return FilePath::isRegularFile(getConfigFile());
+	return FilePath::isRegularFile(getConfigFile().toString());
 }
 
 bool ConfigManager::changed() const {
@@ -81,7 +81,7 @@ bool ConfigManager::load() {
 	clear();
 
 	// Check that the config file actually exists.
-	UString file = getConfigFile();
+	std::string file = getConfigFile().toString();
 	if (!FilePath::isRegularFile(file))
 		return false;
 
@@ -120,7 +120,7 @@ bool ConfigManager::save() {
 		return true;
 
 	// Create the directories in the path, if necessary
-	UString file = FilePath::canonicalize(getConfigFile());
+	std::string file = FilePath::canonicalize(getConfigFile().toString());
 
 	try {
 		FilePath::createDirectories(FilePath::getDirectory(file));
@@ -163,7 +163,7 @@ UString ConfigManager::findGame(const UString &path) {
 	if (!_config)
 		return "";
 
-	UString canonicalPath = FilePath::canonicalize(path);
+	std::string canonicalPath = FilePath::canonicalize(path.toString());
 
 	try {
 		const ConfigFile::DomainList &domains = _config->getDomains();
@@ -171,7 +171,7 @@ UString ConfigManager::findGame(const UString &path) {
 			if ((*d)->getName() == kDomainApp)
 				continue;
 
-			Common::UString domainPath = (*d)->getString("path");
+			std::string domainPath = (*d)->getString("path").toString();
 			if (domainPath.empty())
 				continue;
 
@@ -189,10 +189,10 @@ UString ConfigManager::createGameID(const UString &path) {
 	if (!_config)
 		return "";
 
-	UString canonicalStem = FilePath::getStem(FilePath::canonicalize(path));
+	std::string canonicalStem = FilePath::getStem(FilePath::canonicalize(path.toString()));
 
-	UString target;
-	for (UString::iterator s = canonicalStem.begin(); s != canonicalStem.end(); ++s) {
+	std::string target;
+	for (std::string::iterator s = canonicalStem.begin(); s != canonicalStem.end(); ++s) {
 		uint32_t c = *s;
 
 		if (Common::String::isAlNum(c))
@@ -225,7 +225,7 @@ UString ConfigManager::createGame(const UString &path, UString target) {
 	ConfigDomain *gameDomain = _config->addDomain(target);
 	assert(gameDomain);
 
-	gameDomain->setString("path", Common::FilePath::canonicalize(path, false));
+	gameDomain->setString("path", Common::FilePath::canonicalize(path.toString(), false));
 
 	_changed = true;
 

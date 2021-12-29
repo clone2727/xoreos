@@ -153,13 +153,13 @@ void Game::refreshLocalized() {
 void Game::getCampaigns(std::vector<Common::UString> &campaigns) {
 	campaigns.clear();
 
-	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
+	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
 
-	for (Common::FileList::const_iterator c = mmdFiles.begin(); c != mmdFiles.end(); ++c) {
-		if (!Common::FilePath::getExtension(*c).equalsIgnoreCase(".mmd"))
+	for (const std::string& c : mmdFiles) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(c), ".mmd"))
 			continue;
 
-		const Common::UString mmd = Common::FilePath::getStem(*c);
+		const std::string mmd = Common::FilePath::getStem(c);
 		if (mmd.empty())
 			continue;
 
@@ -172,14 +172,14 @@ void Game::getCampaigns(std::vector<Common::UString> &campaigns) {
 void Game::getModules(std::vector<Common::UString> &modules) {
 	modules.clear();
 
-	const Common::FileList modFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
+	const Common::FileList modFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
 
-	for (Common::FileList::const_iterator c = modFiles.begin(); c != modFiles.end(); ++c) {
-		if (!Common::FilePath::getExtension(*c).equalsIgnoreCase(".mod") &&
-		    !Common::FilePath::getExtension(*c).equalsIgnoreCase(".adv"))
+	for (const std::string& c : modFiles) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(c), ".mod") &&
+		    !Common::String::equalsIgnoreCase(Common::FilePath::getExtension(c), ".adv"))
 			continue;
 
-		const Common::UString mod = Common::FilePath::getStem(*c);
+		const std::string mod = Common::FilePath::getStem(c);
 		if (mod.empty())
 			continue;
 

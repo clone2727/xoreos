@@ -363,7 +363,7 @@ FileTypeManager::~FileTypeManager() {
 FileType FileTypeManager::getFileType(const Common::UString &path) {
 	buildExtensionLookup();
 
-	Common::UString ext = Common::FilePath::getExtension(path).toLower();
+	std::string ext = Common::String::toLower(Common::FilePath::getExtension(path.toString()));
 
 	ExtensionLookup::const_iterator t = _extensionLookup.find(ext);
 	if (t != _extensionLookup.end())
@@ -384,7 +384,7 @@ Common::UString FileTypeManager::setFileType(const Common::UString &path, FileTy
 	if (t != _typeLookup.end())
 		ext = t->second->extension;
 
-	return Common::FilePath::changeExtension(path, ext);
+	return Common::FilePath::changeExtension(path.toString(), ext.toString());
 }
 
 FileType FileTypeManager::getFileType(Common::HashAlgo algo, uint64_t hashedExtension) {

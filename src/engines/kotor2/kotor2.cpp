@@ -65,7 +65,7 @@ bool KotOR2Engine::detectLanguages(Aurora::GameID UNUSED(game), const Common::US
                                    Aurora::Platform platform,
                                    std::vector<Aurora::Language> &languages) const {
 	try {
-		Common::UString baseDir = target;
+		std::string baseDir = target.toString();
 		if      (platform == Aurora::kPlatformLinux)
 			baseDir += "/steamassets";
 		else if (platform == Aurora::kPlatformMacOSX)
@@ -75,7 +75,7 @@ bool KotOR2Engine::detectLanguages(Aurora::GameID UNUSED(game), const Common::US
 		if (!files.addDirectory(baseDir))
 			return true;
 
-		Common::UString tlk = files.findFirst("dialog.tlk", true);
+		std::string tlk = files.findFirst("dialog.tlk", true);
 		if (tlk.empty())
 			return true;
 
@@ -402,7 +402,7 @@ void KotOR2Engine::initConfig() {
 
 void KotOR2Engine::initGameConfig() {
 	ConfigMan.setString(Common::kConfigRealmGameTemp, "KOTOR2_moduleDir",
-		Common::FilePath::findSubDirectory(ResMan.getDataBase(), "modules", true));
+		Common::FilePath::findSubDirectory(ResMan.getDataBase().toString(), "modules", true));
 }
 
 void KotOR2Engine::checkConfig() {

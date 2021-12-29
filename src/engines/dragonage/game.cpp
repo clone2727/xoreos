@@ -145,8 +145,8 @@ void Game::loadTalkTables(const Common::UString &dir, uint32_t priority, ChangeL
 	if (EventMan.quitRequested())
 		return;
 
-	const Common::UString tlkDir =
-		Common::FilePath::findSubDirectory(ResMan.getDataBase(), dir + "/data/talktables", true);
+	const std::string tlkDir =
+		Common::FilePath::findSubDirectory(ResMan.getDataBase().toString(), dir.toString() + "/data/talktables", true);
 
 	Common::FileList files(tlkDir, 0);
 
@@ -154,11 +154,12 @@ void Game::loadTalkTables(const Common::UString &dir, uint32_t priority, ChangeL
 	files.relativize(tlkDir);
 
 	const Common::UString languageTLK = DragonAgeEngine::getLanguageString(language) + ".tlk";
-	for (Common::FileList::const_iterator f = files.begin(); f != files.end(); ++f) {
-		if (!f->toLower().endsWith(languageTLK))
-			continue;
+	for (const std::string& f : files) {
+		Common::UString tlk(f);
 
-		Common::UString tlk = *f;
+		if (!tlk.toLower().endsWith(languageTLK))
+			continue;
+		
 		tlk.truncate(tlk.size() - languageTLK.size());
 
 		loadTalkTable(tlk, language, priority++, res);
@@ -179,14 +180,14 @@ void Game::loadResourceDir(const Common::UString &dir, uint32_t priority, Change
 	if (EventMan.quitRequested())
 		return;
 
-	Common::FileList files(Common::FilePath::findSubDirectory(ResMan.getDataBase(), dir, true), 0);
+	Common::FileList files(Common::FilePath::findSubDirectory(ResMan.getDataBase().toString(), dir.toString(), true), 0);
 
 	files.sort(true);
-	files.relativize(ResMan.getDataBase());
+	files.relativize(ResMan.getDataBase().toString());
 
-	for (Common::FileList::const_iterator f = files.begin(); f != files.end(); ++f)
-		if (Common::FilePath::getExtension(*f).equalsIgnoreCase(".erf"))
-			indexMandatoryArchive("/" + *f, priority++, changes);
+	for (const std::string& f : files)
+		if (Common::String::equalsIgnoreCase(Common::FilePath::getExtension(f), ".erf"))
+			indexMandatoryArchive("/" + f, priority++, changes);
 }
 
 void Game::unloadTalkTables(ChangeList &changes) {

@@ -139,15 +139,15 @@ void Game::stopMusic() {
 void Game::getCampaigns(std::vector<Common::UString> &campaigns) {
 	campaigns.clear();
 
-	const Common::UString directory = ConfigMan.getString("NWN2_campaignDir");
+	const std::string directory = ConfigMan.getString("NWN2_campaignDir").toString();
 
 	const Common::FileList camFiles(directory, -1);
 
-	for (Common::FileList::const_iterator c = camFiles.begin(); c != camFiles.end(); ++c) {
-		if (!Common::FilePath::getFile(*c).equalsIgnoreCase("campaign.cam"))
+	for (const std::string& c : camFiles) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getFile(c), "campaign.cam"))
 			continue;
 
-		const Common::UString cam = Common::FilePath::relativize(directory, Common::FilePath::getDirectory(*c));
+		const std::string cam = Common::FilePath::relativize(directory, Common::FilePath::getDirectory(c));
 		if (cam.empty() || (cam == "."))
 			continue;
 
@@ -160,15 +160,15 @@ void Game::getCampaigns(std::vector<Common::UString> &campaigns) {
 void Game::getModules(std::vector<Common::UString> &modules) {
 	modules.clear();
 
-	const Common::UString directory = ConfigMan.getString("NWN2_moduleDir");
+	const std::string directory = ConfigMan.getString("NWN2_moduleDir").toString();
 
 	const Common::FileList modFiles(directory);
 
-	for (Common::FileList::const_iterator m = modFiles.begin(); m != modFiles.end(); ++m) {
-		if (!Common::FilePath::getExtension(*m).equalsIgnoreCase(".mod"))
+	for (const std::string& m : modFiles) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(m), ".mod"))
 			continue;
 
-		modules.push_back(Common::FilePath::getStem(*m));
+		modules.push_back(Common::FilePath::getStem(m));
 	}
 
 	std::sort(modules.begin(), modules.end(), Common::UString::iless());
@@ -177,18 +177,18 @@ void Game::getModules(std::vector<Common::UString> &modules) {
 void Game::getCharacters(std::vector<Common::UString> &characters, bool local) {
 	characters.clear();
 
-	Common::UString pcDir = ConfigMan.getString(local ? "NWN2_localPCDir" : "NWN2_serverPCDir");
+	std::string pcDir = ConfigMan.getString(local ? "NWN2_localPCDir" : "NWN2_serverPCDir").toString();
 	if (pcDir.empty())
 		return;
 
 	Common::FileList chars;
 	chars.addDirectory(pcDir);
 
-	for (Common::FileList::const_iterator c = chars.begin(); c != chars.end(); ++c) {
-		if (!Common::FilePath::getExtension(*c).equalsIgnoreCase(".bic"))
+	for (const std::string& c : chars) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(c), ".bic"))
 			continue;
 
-		characters.push_back(Common::FilePath::getStem(*c));
+		characters.push_back(Common::FilePath::getStem(c));
 	}
 
 	std::sort(characters.begin(), characters.end(), Common::UString::iless());

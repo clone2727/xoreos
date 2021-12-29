@@ -225,7 +225,7 @@ bool DebugManager::openLogFile(const UString &file) {
 	_logFileStartLine = true;
 
 	// Create the directories in the path, if necessary
-	UString path = FilePath::canonicalize(file);
+	std::string path = FilePath::canonicalize(file.toString());
 
 	try {
 		FilePath::createDirectories(FilePath::getDirectory(path));

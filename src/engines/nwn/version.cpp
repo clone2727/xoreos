@@ -222,8 +222,8 @@ bool Version::detectWindows(const Common::UString &directory) {
 // In the Mac OS X binaries, the version number ("1.69") and the build number ("8109")
 // precede the name "Neverwinter Nights", each field separated by 4 0-byte.
 bool Version::detectMacOSX(const Common::UString &directory) {
-	Common::UString appDir =
-		Common::FilePath::findSubDirectory(directory, "Neverwinter Nights.app/Contents/MacOS", true);
+	std::string appDir =
+		Common::FilePath::findSubDirectory(directory.toString(), "Neverwinter Nights.app/Contents/MacOS", true);
 	if (appDir.empty())
 		return false;
 
@@ -331,10 +331,10 @@ bool Version::detectLinux(const Common::UString &directory) {
 byte *Version::readFile(const Common::UString &directory, const Common::UString &file, size_t &size) {
 	Common::FileList files;
 
-	if (!files.addDirectory(directory))
+	if (!files.addDirectory(directory.toString()))
 		return 0;
 
-	return readFile(files.findFirst(file, true), size);
+	return readFile(files.findFirst(file.toString(), true), size);
 }
 
 byte *Version::readFile(const Common::UString &path, size_t &size) {

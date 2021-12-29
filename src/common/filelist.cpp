@@ -22,12 +22,15 @@
  *  A list of files.
  */
 
+#include <functional>
 #include <regex>
 
+#include <boost/algorithm/string.hpp>
 #include <boost/filesystem.hpp>
 
 #include "src/common/filelist.h"
 #include "src/common/filepath.h"
+#include "src/common/string.h"
 
 // boost-filesystem stuff
 using boost::filesystem::directory_iterator;
@@ -37,7 +40,7 @@ namespace Common {
 FileList::FileList() {
 }
 
-FileList::FileList(const UString &directory, int recurseDepth) {
+FileList::FileList(const std::string &directory, int recurseDepth) {
 	addDirectory(directory, recurseDepth);
 }
 
@@ -74,13 +77,13 @@ size_t FileList::size() const {
 
 void FileList::sort(bool caseInsensitive) {
 	if (caseInsensitive)
-		_files.sort(Common::UString::iless());
+		_files.sort(String::iless());
 	else
-		_files.sort(Common::UString::sless());
+		_files.sort(std::less<std::string>());
 }
 
-void FileList::relativize(const Common::UString &basePath) {
-	std::list<UString>::iterator file = _files.begin();
+void FileList::relativize(const std::string &basePath) {
+	std::list<std::string>::iterator file = _files.begin();
 
 	while (file != _files.end()) {
 		*file = FilePath::relativize(basePath, *file);
@@ -100,7 +103,7 @@ FileList::const_iterator FileList::end() const {
 	return _files.end();
 }
 
-bool FileList::addDirectory(const UString &directory, int recurseDepth) {
+bool FileList::addDirectory(const std::string &directory, int recurseDepth) {
 	// Not a directory? Fail.
 	if (!FilePath::isDirectory(directory))
 		return false;
@@ -108,7 +111,7 @@ bool FileList::addDirectory(const UString &directory, int recurseDepth) {
 	try {
 		// Iterator over the directory's contents
 		for (directory_iterator itEnd, itDir(directory.c_str()); itDir != itEnd; ++itDir) {
-			const UString path = itDir->path().generic_string();
+			const std::string path = itDir->path().generic_string();
 
 			if (FilePath::isDirectory(path)) {
 				// It's a directory. Recurse into it if the depth limit wasn't yet reached
@@ -129,14 +132,14 @@ bool FileList::addDirectory(const UString &directory, int recurseDepth) {
 	return true;
 }
 
-bool FileList::addSubDirectories(const UString &directory) {
+bool FileList::addSubDirectories(const std::string &directory) {
 	if (!FilePath::isDirectory(directory))
 		return false;
 
 	try {
 		// Iterator over the directory's contents
 		for (directory_iterator itEnd, itDir(directory.c_str()); itDir != itEnd; ++itDir) {
-			const UString path = itDir->path().generic_string();
+			const std::string path = itDir->path().generic_string();
 			if (FilePath::isDirectory(path))
 				_files.push_back(FilePath::canonicalize(path, false));
 		}
@@ -147,14 +150,14 @@ bool FileList::addSubDirectories(const UString &directory) {
 	return true;
 }
 
-bool FileList::getSubList(const UString &str, bool caseInsensitive, FileList &subList) const {
-	UString match = caseInsensitive ? str.toLower() : str;
+bool FileList::getSubList(const std::string &str, bool caseInsensitive, FileList &subList) const {
+	std::string match = caseInsensitive ? String::toLower(str) : str;
 
 	bool foundMatch = false;
 
 	// Iterate through the whole list, adding the matches to the sub list
 	for (Files::const_iterator it = _files.begin(); it != _files.end(); ++it) {
-		bool matching = caseInsensitive ? it->toLower().endsWith(match) : it->endsWith(match);
+		bool matching = boost::algorithm::ends_with(caseInsensitive ? String::toLower(*it) : *it, match);
 
 		if (matching) {
 			subList._files.push_back(*it);
@@ -165,7 +168,7 @@ bool FileList::getSubList(const UString &str, bool caseInsensitive, FileList &su
 	return foundMatch;
 }
 
-bool FileList::getSubListGlob(const UString &glob, bool caseInsensitive, FileList &subList) const {
+bool FileList::getSubListGlob(const std::string &glob, bool caseInsensitive, FileList &subList) const {
 	std::regex::flag_type type = std::regex_constants::ECMAScript;
 	if (caseInsensitive)
 		type |= std::regex::icase;
@@ -183,20 +186,20 @@ bool FileList::getSubListGlob(const UString &glob, bool caseInsensitive, FileLis
 	return foundMatch;
 }
 
-bool FileList::contains(const UString &str, bool caseInsensitive) const {
+bool FileList::contains(const std::string &str, bool caseInsensitive) const {
 	return !findFirst(str, caseInsensitive).empty();
 }
 
-bool FileList::containsGlob(const UString &glob, bool caseInsensitive) const {
+bool FileList::containsGlob(const std::string &glob, bool caseInsensitive) const {
 	return !findFirstGlob(glob, caseInsensitive).empty();
 }
 
-UString FileList::findFirst(const UString &str, bool caseInsensitive) const {
-	UString match = caseInsensitive ? str.toLower() : str;
+std::string FileList::findFirst(const std::string &str, bool caseInsensitive) const {
+	std::string match = caseInsensitive ? String::toLower(str) : str;
 
 	// Iterate through the whole list, adding the matches to the sub list
 	for (Files::const_iterator it = _files.begin(); it != _files.end(); ++it) {
-		bool matching = caseInsensitive ? it->toLower().endsWith(match) : it->endsWith(match);
+		bool matching = boost::algorithm::ends_with(caseInsensitive ? String::toLower(*it) : *it, match);
 
 		if (matching)
 			return *it;
@@ -205,7 +208,7 @@ UString FileList::findFirst(const UString &str, bool caseInsensitive) const {
 	return "";
 }
 
-UString FileList::findFirstGlob(const UString &glob, bool caseInsensitive) const {
+std::string FileList::findFirstGlob(const std::string &glob, bool caseInsensitive) const {
 	std::regex::flag_type type = std::regex_constants::ECMAScript;
 	if (caseInsensitive)
 		type |= std::regex::icase;

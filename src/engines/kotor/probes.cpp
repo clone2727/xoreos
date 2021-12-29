@@ -89,11 +89,11 @@ public:
 
 		// If the "Knights of the Old Republic.app" directory exists,
 		// this should be a valid path for the Mac OS X port
-		const Common::UString appDirectory1 =
-			Common::FilePath::findSubDirectory(directory, "Knights of the Old Republic.app", true);
+		const std::string appDirectory1 =
+			Common::FilePath::findSubDirectory(directory.toString(), "Knights of the Old Republic.app", true);
 		// Alternatively, the app directory might just be called "KOTOR"
-		const Common::UString appDirectory2 =
-			Common::FilePath::findSubDirectory(directory, "KOTOR.app", true);
+		const std::string appDirectory2 =
+			Common::FilePath::findSubDirectory(directory.toString(), "KOTOR.app", true);
 
 		return !appDirectory1.empty() || !appDirectory2.empty();
 	}
@@ -111,7 +111,7 @@ public:
 
 		// If the "dataxbox" directory exists and "players.erf" exists,
 		// this should be a valid path for the Xbox port
-		const Common::UString appDirectory = Common::FilePath::findSubDirectory(directory, "dataxbox");
+		const std::string appDirectory = Common::FilePath::findSubDirectory(directory.toString(), "dataxbox");
 
 		return !appDirectory.empty() && rootFiles.contains("/players.erf", true);
 	}
@@ -128,7 +128,7 @@ public:
 	bool probe(const Common::UString &directory, const Common::FileList &UNUSED(rootFiles)) const {
 		// TODO: Detect the unextracted OBBs? Doesn't work with how we index directories, though.
 
-		const Common::FileList dataFiles(Common::FilePath::findSubDirectory(directory, "data", true));
+		const Common::FileList dataFiles(Common::FilePath::findSubDirectory(directory.toString(), "data", true));
 		if (dataFiles.contains("/2da.bzf", true))
 			return true;
 

@@ -117,16 +117,16 @@ void Game::loadResources(const Common::UString &dir, uint32_t priority, ChangeLi
 	loadResourceDir(dir + "/data"          , priority + 100, res);
 	loadResourceDir(dir + "/data/abilities", priority + 200, res);
 
-	Common::FileList sounds(Common::FilePath::findSubDirectory(ResMan.getDataBase(), dir + "/audio/sound", true));
-	sounds.relativize(ResMan.getDataBase());
+	Common::FileList sounds(Common::FilePath::findSubDirectory(ResMan.getDataBase().toString(), dir.toString() + "/audio/sound", true));
+	sounds.relativize(ResMan.getDataBase().toString());
 
 	for (Common::FileList::const_iterator f = sounds.begin(); f != sounds.end(); ++f)
 		indexOptionalArchive(*f, priority + 300, res);
 
-	const Common::UString langString = DragonAge2Engine::getLanguageString(language);
+	const std::string langString = DragonAge2Engine::getLanguageString(language).toString();
 
-	Common::FileList vos(Common::FilePath::findSubDirectory(ResMan.getDataBase(), dir + "/audio/vo/" + langString + "/vo", true));
-	vos.relativize(ResMan.getDataBase());
+	Common::FileList vos(Common::FilePath::findSubDirectory(ResMan.getDataBase().toString(), dir.toString() + "/audio/vo/" + langString + "/vo", true));
+	vos.relativize(ResMan.getDataBase().toString());
 
 	for (Common::FileList::const_iterator f = vos.begin(); f != vos.end(); ++f)
 		indexOptionalArchive(*f, priority + 301, res);
@@ -167,8 +167,8 @@ void Game::loadTalkTables(const Common::UString &dir, uint32_t priority, ChangeL
 	if (EventMan.quitRequested())
 		return;
 
-	const Common::UString tlkDir =
-		Common::FilePath::findSubDirectory(ResMan.getDataBase(), dir + "/data/talktables", true);
+	const std::string tlkDir =
+		Common::FilePath::findSubDirectory(ResMan.getDataBase().toString(), dir.toString() + "/data/talktables", true);
 
 	Common::FileList files(tlkDir, 0);
 
@@ -178,12 +178,12 @@ void Game::loadTalkTables(const Common::UString &dir, uint32_t priority, ChangeL
 	const Common::UString languageTLK  = DragonAge2Engine::getLanguageString(language) +   ".tlk";
 	const Common::UString languageTLKP = DragonAge2Engine::getLanguageString(language) + "_p.tlk";
 	for (Common::FileList::const_iterator f = files.begin(); f != files.end(); ++f) {
-		if        (f->toLower().endsWith(languageTLK)) {
+		if        (Common::UString(*f).toLower().endsWith(languageTLK)) {
 			Common::UString tlk = *f;
 			tlk.truncate(tlk.size() - languageTLK.size());
 
 			loadTalkTable(tlk, "", language, priority++, res);
-		} else if (f->toLower().endsWith(languageTLKP)) {
+		} else if (Common::UString(*f).toLower().endsWith(languageTLKP)) {
 			Common::UString tlk = *f;
 			tlk.truncate(tlk.size() - languageTLKP.size());
 
@@ -206,14 +206,14 @@ void Game::loadResourceDir(const Common::UString &dir, uint32_t priority, Change
 	if (EventMan.quitRequested())
 		return;
 
-	Common::FileList files(Common::FilePath::findSubDirectory(ResMan.getDataBase(), dir, true), 0);
+	Common::FileList files(Common::FilePath::findSubDirectory(ResMan.getDataBase().toString(), dir.toString(), true), 0);
 
 	files.sort(true);
-	files.relativize(ResMan.getDataBase());
+	files.relativize(ResMan.getDataBase().toString());
 
 	for (Common::FileList::const_iterator f = files.begin(); f != files.end(); ++f)
-		if (Common::FilePath::getExtension(*f).equalsIgnoreCase(".erf") ||
-		    Common::FilePath::getExtension(*f).equalsIgnoreCase(".rimp"))
+		if (Common::String::equalsIgnoreCase(Common::FilePath::getExtension(*f), ".erf") ||
+		    Common::String::equalsIgnoreCase(Common::FilePath::getExtension(*f), ".rimp"))
 			indexMandatoryArchive("/" + *f, priority++, changes);
 }
 

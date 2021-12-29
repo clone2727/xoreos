@@ -355,7 +355,7 @@ void GFXFile::readExportAssets() {
 }
 
 void GFXFile::readImportAssets(ActionScript::AVM &avm) {
-	const Common::UString url = Common::FilePath::getStem(readNullTerminatedString());
+	const std::string url = Common::FilePath::getStem(readNullTerminatedString().toString());
 	GFXFile import(url, avm);
 
 	byte reserved = _gfx->readByte();

@@ -88,7 +88,7 @@ public:
 	bool probe(const Common::UString &directory, const Common::FileList &UNUSED(rootFiles)) const {
 
 		// Look for the app directory containing the Mac OS X binary
-		return !Common::FilePath::findSubDirectory(directory, "Neverwinter Nights.app", true).empty();
+		return !Common::FilePath::findSubDirectory(directory.toString(), "Neverwinter Nights.app", true).empty();
 	}
 
 };

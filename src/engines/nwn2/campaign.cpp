@@ -323,19 +323,19 @@ void Campaign::replaceCampaign() {
 }
 
 Common::UString Campaign::getDirectory(const Common::UString &campaign, bool relative) {
-	const Common::UString campaignsDir = ConfigMan.getString("NWN2_campaignDir");
-	const Common::UString campaignDir  = Common::FilePath::findSubDirectory(campaignsDir, campaign, true);
+	const std::string campaignsDir = ConfigMan.getString("NWN2_campaignDir").toString();
+	const std::string campaignDir  = Common::FilePath::findSubDirectory(campaignsDir, campaign.toString(), true);
 
 	if (!relative)
 		return campaignDir;
 
-	return Common::FilePath::relativize(ResMan.getDataBase(), campaignDir);
+	return Common::FilePath::relativize(ResMan.getDataBase().toString(), campaignDir);
 }
 
 Common::UString Campaign::getName(const Common::UString &campaign) {
 	try {
-		const Common::FileList camFiles(getDirectory(campaign, false));
-		const Common::UString  camFile (camFiles.findFirst("campaign.cam", true));
+		const Common::FileList camFiles(getDirectory(campaign, false).toString());
+		const std::string      camFile (camFiles.findFirst("campaign.cam", true));
 
 		Aurora::GFF3File cam(new Common::ReadFile(camFile), MKTAG('C', 'A', 'M', ' '));
 
@@ -349,8 +349,8 @@ Common::UString Campaign::getName(const Common::UString &campaign) {
 
 Common::UString Campaign::getDescription(const Common::UString &campaign) {
 	try {
-		const Common::FileList camFiles(getDirectory(campaign, false));
-		const Common::UString  camFile (camFiles.findFirst("campaign.cam", true));
+		const Common::FileList camFiles(getDirectory(campaign, false).toString());
+		const std::string      camFile (camFiles.findFirst("campaign.cam", true));
 
 		Aurora::GFF3File cam(new Common::ReadFile(camFile), MKTAG('C', 'A', 'M', ' '));
 

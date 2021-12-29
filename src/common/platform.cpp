@@ -220,7 +220,7 @@ UString Platform::getConfigDirectory() {
 	directory = ".";
 #endif
 
-	return FilePath::canonicalize(directory);
+	return FilePath::canonicalize(directory.toString());
 }
 
 UString Platform::getUserDataDirectory() {
@@ -259,7 +259,7 @@ UString Platform::getUserDataDirectory() {
 	directory = getConfigDirectory();
 #endif
 
-	return FilePath::canonicalize(directory);
+	return FilePath::canonicalize(directory.toString());
 }
 // '--- OS-specific directories ---'
 

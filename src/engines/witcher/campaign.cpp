@@ -139,26 +139,26 @@ void Campaign::loadModule(const Common::UString &module) {
 }
 
 Common::SeekableReadStream *Campaign::openMMD(const Common::UString &campaign) {
-	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
+	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
 
-	for (Common::FileList::const_iterator c = mmdFiles.begin(); c != mmdFiles.end(); ++c) {
-		if (!Common::FilePath::getFile(*c).equalsIgnoreCase(campaign + ".mmd"))
+	for (const std::string& c : mmdFiles) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getFile(c), campaign.toString() + ".mmd"))
 			continue;
 
-		return new Common::ReadFile(*c);
+		return new Common::ReadFile(c);
 	}
 
 	throw Common::Exception("No such campaign \"%s\"", campaign.c_str());
 }
 
 Common::UString Campaign::getDirectory(const Common::UString &campaign) {
-	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
+	const Common::FileList mmdFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
 
-	for (Common::FileList::const_iterator c = mmdFiles.begin(); c != mmdFiles.end(); ++c) {
-		if (!Common::FilePath::getFile(*c).equalsIgnoreCase(campaign + ".mmd"))
+	for (const std::string& c : mmdFiles) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getFile(c), campaign.toString() + ".mmd"))
 			continue;
 
-		return Common::FilePath::relativize(ResMan.getDataBase(), Common::FilePath::getDirectory(*c));
+		return Common::FilePath::relativize(ResMan.getDataBase().toString(), Common::FilePath::getDirectory(c));
 	}
 
 	throw Common::Exception("No such campaign \"%s\"", campaign.c_str());

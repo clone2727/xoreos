@@ -334,7 +334,7 @@ bool ConsoleWindow::setRedirect(Common::UString redirect) {
 	if (redirect.empty())
 		return true;
 
-	redirect = Common::FilePath::getUserDataFile(redirect);
+	redirect = Common::FilePath::getUserDataFile(redirect.toString());
 	if (!_redirect.open(redirect)) {
 		Common::UString error =
 			Common::String::format("Failed opening file \"%s\" for writing.", redirect.c_str());
@@ -368,7 +368,7 @@ bool ConsoleWindow::openLogFile(const Common::UString &file) {
 	closeLogFile();
 
 	// Create the directories in the path, if necessary
-	Common::UString path = Common::FilePath::canonicalize(file);
+	std::string path = Common::FilePath::canonicalize(file.toString());
 
 	try {
 		Common::FilePath::createDirectories(Common::FilePath::getDirectory(path));
@@ -1250,7 +1250,7 @@ void Console::cmdDumpResList(const CommandLine &cl) {
 		return;
 	}
 
-	Common::UString file = Common::FilePath::getUserDataFile(cl.args);
+	Common::UString file = Common::FilePath::getUserDataFile(cl.args.toString());
 
 	if (dumpResList(file))
 		printf("Dumped list of resources to file \"%s\"", file.c_str());
@@ -1264,7 +1264,7 @@ void Console::cmdDumpRes(const CommandLine &cl) {
 		return;
 	}
 
-	Common::UString file = Common::FilePath::getUserDataFile(cl.args);
+	Common::UString file = Common::FilePath::getUserDataFile(cl.args.toString());
 
 	if (dumpResource(cl.args, file))
 		printf("Dumped resource \"%s\" to \"%s\"", cl.args.c_str(), file.c_str());
@@ -1278,7 +1278,7 @@ void Console::cmdDumpTGA(const CommandLine &cl) {
 		return;
 	}
 
-	Common::UString file = Common::FilePath::getUserDataFile(cl.args) + ".tga";
+	Common::UString file = Common::FilePath::getUserDataFile(cl.args.toString()) + ".tga";
 
 	if (dumpTGA(cl.args, file))
 		printf("Dumped TGA \"%s\" to \"%s\"", cl.args.c_str(), file.c_str());
@@ -1292,7 +1292,7 @@ void Console::cmdDump2DA(const CommandLine &cl) {
 		return;
 	}
 
-	Common::UString file = Common::FilePath::getUserDataFile(cl.args) + ".2da";
+	std::string file = Common::FilePath::getUserDataFile(cl.args.toString()) + ".2da";
 
 	if (dump2DA(cl.args, file))
 		printf("Dumped 2DA \"%s\" to \"%s\"", cl.args.c_str(), file.c_str());
@@ -1306,7 +1306,7 @@ void Console::cmdDumpAll2DA(const CommandLine &UNUSED(cl)) {
 
 	std::list<Aurora::ResourceManager::ResourceID>::const_iterator t;
 	for (t = twoda.begin(); t != twoda.end(); ++t) {
-		Common::UString file = Common::FilePath::getUserDataFile(t->name) + ".2da";
+		Common::UString file = Common::FilePath::getUserDataFile(t->name.toString()) + ".2da";
 
 		if (dump2DA(t->name, file))
 			printf("Dumped 2DA \"%s\" to \"%s\"", t->name.c_str(), file.c_str());

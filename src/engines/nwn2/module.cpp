@@ -581,9 +581,9 @@ void Module::delayScript(const Common::UString &script,
 
 Common::UString Module::getName(const Common::UString &module) {
 	try {
-		const Common::FileList modules(ConfigMan.getString("NWN2_moduleDir"));
+		const Common::FileList modules(ConfigMan.getString("NWN2_moduleDir").toString());
 
-		const Aurora::ERFFile mod(new Common::ReadFile(modules.findFirst(module + ".mod", true)));
+		const Aurora::ERFFile mod(new Common::ReadFile(modules.findFirst(module.toString() + ".mod", true)));
 		const uint32_t ifoIndex = mod.findResource("module", Aurora::kFileTypeIFO);
 
 		const Aurora::GFF3File ifo(mod.getResource(ifoIndex), MKTAG('I', 'F', 'O', ' '));
@@ -598,9 +598,9 @@ Common::UString Module::getName(const Common::UString &module) {
 
 Common::UString Module::getDescription(const Common::UString &module) {
 	try {
-		const Common::FileList modules(ConfigMan.getString("NWN2_moduleDir"));
+		const Common::FileList modules(ConfigMan.getString("NWN2_moduleDir").toString());
 
-		const Aurora::ERFFile mod(new Common::ReadFile(modules.findFirst(module + ".mod", true)));
+		const Aurora::ERFFile mod(new Common::ReadFile(modules.findFirst(module.toString() + ".mod", true)));
 		const uint32_t ifoIndex = mod.findResource("module", Aurora::kFileTypeIFO);
 
 		const Aurora::GFF3File ifo(mod.getResource(ifoIndex), MKTAG('I', 'F', 'O', ' '));

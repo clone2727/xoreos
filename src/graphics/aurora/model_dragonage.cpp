@@ -158,12 +158,12 @@ void Model_DragonAge::ParserContext::open(const Common::UString &name) {
 		throw Common::Exception("Unsupported MMH version %s", Common::debugTag(mmh->getTypeVersion()).c_str());
 
 	mmhTop = &mmh->getTopLevel();
-	mmhName = Common::FilePath::changeExtension(mmhTop->getString(kGFF4MMHName), "").toLower();
+	mmhName = Common::UString(Common::FilePath::changeExtension(mmhTop->getString(kGFF4MMHName).toString(), "")).toLower();
 
 	// Read the MSH file name
 
 	mshFile = mmhTop->getString(kGFF4MMHModelHierarchyModelDataName).toLower();
-	mshFile = Common::FilePath::changeExtension(mshFile, "");
+	mshFile = Common::FilePath::changeExtension(mshFile.toString(), "");
 
 	// Open the MSH
 	if (!mshFile.empty()) {
@@ -173,7 +173,7 @@ void Model_DragonAge::ParserContext::open(const Common::UString &name) {
 			throw Common::Exception("Unsupported MSH version %s", Common::debugTag(msh->getTypeVersion()).c_str());
 
 		mshTop = &msh->getTopLevel();
-		mshName = Common::FilePath::changeExtension(mshTop->getString(kGFF4Name), "").toLower();
+		mshName = Common::UString(Common::FilePath::changeExtension(mshTop->getString(kGFF4Name).toString(), "")).toLower();
 	}
 }
 

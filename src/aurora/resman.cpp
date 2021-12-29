@@ -239,7 +239,7 @@ void ResourceManager::setCursorRemap(const std::vector<Common::UString> &remap) 
 void ResourceManager::registerDataBase(const Common::UString &path) {
 	clearResources();
 
-	Common::UString base = Common::FilePath::canonicalize(path);
+	std::string base = Common::FilePath::canonicalize(path.toString());
 
 	if        (Common::FilePath::isDirectory(base)) {
 
@@ -252,7 +252,7 @@ void ResourceManager::registerDataBase(const Common::UString &path) {
 		_baseArchive = base;
 
 		indexResourceFile(_baseArchive, 1);
-		indexArchive(Common::FilePath::getFile(_baseArchive), 1);
+		indexArchive(Common::FilePath::getFile(_baseArchive.toString()), 1);
 
 	} else
 		throw Common::Exception("No such file or directory \"%s\"", path.c_str());
@@ -275,16 +275,16 @@ ResourceManager::KnownArchive *ResourceManager::findArchive(const Common::UStrin
 }
 
 ResourceManager::KnownArchive *ResourceManager::findArchive(Common::UString file, KnownArchives &archives) {
-	file = (Common::FilePath::isPOSIXAbsolute(file) ? "" : "/") + file;
-	file = Common::FilePath::normalize(file, false).toLower();
+	file = (Common::FilePath::isPOSIXAbsolute(file.toString()) ? "" : "/") + file;
+	file = Common::String::toLower(Common::FilePath::normalize(file.toString(), false));
 
 	for (KnownArchives::iterator a = archives.begin(); a != archives.end(); ++a) {
 		if (a->name.toLower().endsWith(file))
 			return &*a;
 
 		// BZF archives are still indexed as BIF in the KEY file
-		if (Common::FilePath::getExtension(file).equalsIgnoreCase(".bif"))
-			if (a->name.toLower().endsWith(Common::FilePath::changeExtension(file, ".bzf")))
+		if (Common::String::equalsIgnoreCase(Common::FilePath::getExtension(file.toString()), ".bif"))
+			if (a->name.toLower().endsWith(Common::FilePath::changeExtension(file.toString(), ".bzf")))
 				return &*a;
 	}
 
@@ -393,7 +393,7 @@ uint32_t ResourceManager::openKEYBIFs(Common::SeekableReadStream *keyStream,
 		if (!archives[i])
 			throw Common::Exception("BIF \"%s\" not found", keyBIFs[i].c_str());
 
-		if (Common::FilePath::getExtension(archives[i]->name).equalsIgnoreCase(".bzf"))
+		if (Common::String::equalsIgnoreCase(Common::FilePath::getExtension(archives[i]->name.toString()), ".bzf"))
 			keyData[i] = new BZFFile(openArchiveStream(*archives[i]));
 		else
 			keyData[i] = new BIFFile(openArchiveStream(*archives[i]));
@@ -463,7 +463,7 @@ void ResourceManager::indexArchive(KnownArchive &knownArchive, Archive *archive,
 		if (_hasSmall && (res.type == kFileTypeSMALL)) {
 			res.isSmall = true;
 
-			res.name = Common::FilePath::getStem(resource->name);
+			res.name = Common::FilePath::getStem(resource->name.toString());
 			res.type = TypeMan.getFileType(resource->name);
 		}
 
@@ -476,7 +476,7 @@ bool ResourceManager::hasResourceDir(const Common::UString &dir) {
 	if (_baseDir.empty())
 		return false;
 
-	return !Common::FilePath::findSubDirectory(_baseDir, dir, true).empty();
+	return !Common::FilePath::findSubDirectory(_baseDir.toString(), dir.toString(), true).empty();
 }
 
 void ResourceManager::indexResourceFile(const Common::UString &file, uint32_t priority,
@@ -484,9 +484,9 @@ void ResourceManager::indexResourceFile(const Common::UString &file, uint32_t pr
 
 	Common::UString path;
 	path = _baseDir.empty() ? file : (_baseDir + "/" + file);
-	path = Common::FilePath::normalize(path, false);
+	path = Common::FilePath::normalize(path.toString(), false);
 
-	if (!Common::FilePath::isRegularFile(path))
+	if (!Common::FilePath::isRegularFile(path.toString()))
 		throw Common::Exception("No such file \"%s\"", file.c_str());
 
 	Change *change = 0;
@@ -502,7 +502,7 @@ void ResourceManager::indexResourceDir(const Common::UString &dir, const char *g
 		throw Common::Exception("No base data directory set");
 
 	// Find the directory
-	Common::UString directory = Common::FilePath::findSubDirectory(_baseDir, dir, true);
+	std::string directory = Common::FilePath::findSubDirectory(_baseDir.toString(), dir.toString(), true);
 	if (directory.empty())
 		throw Common::Exception("No such directory \"%s\"", dir.c_str());
 
@@ -711,7 +711,7 @@ uint32_t ResourceManager::getResourceSize(const Resource &res) const {
 	}
 
 	if (res.source == kSourceFile)
-		return Common::FilePath::getFileSize(res.path);
+		return Common::FilePath::getFileSize(res.path.toString());
 
 	return 0xFFFFFFFF;
 }
@@ -990,7 +990,7 @@ void ResourceManager::addResource(const Common::UString &path, Change *change, u
 	res.priority = priority;
 	res.source   = kSourceFile;
 	res.path     = path;
-	res.name     = Common::FilePath::getStem(path);
+	res.name     = Common::FilePath::getStem(path.toString());
 	res.type     = TypeMan.getFileType(path);
 
 	// Handle "small" files
@@ -999,7 +999,7 @@ void ResourceManager::addResource(const Common::UString &path, Change *change, u
 
 		res.isSmall = true;
 
-		res.name = Common::FilePath::getStem(name);
+		res.name = Common::FilePath::getStem(name.toString());
 		res.type = TypeMan.getFileType(name);
 	}
 

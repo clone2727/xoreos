@@ -99,13 +99,13 @@ void Console::updateMusic() {
 	_music.clear();
 	_maxSizeMusic = 0;
 
-	const Common::FileList music(Common::FilePath::findSubDirectory(ResMan.getDataBase(), "streammusic", true));
+	const Common::FileList music(Common::FilePath::findSubDirectory(ResMan.getDataBase().toString(), "streammusic", true));
 
-	for (Common::FileList::const_iterator m = music.begin(); m != music.end(); ++m) {
-		if (!Common::FilePath::getExtension(*m).equalsIgnoreCase(".wav"))
+	for (const std::string &m : music) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(m), ".wav"))
 			continue;
 
-		_music.push_back(Common::FilePath::getStem(*m));
+		_music.push_back(Common::FilePath::getStem(m));
 
 		_maxSizeMusic = MAX(_maxSizeMusic, _music.back().size());
 	}

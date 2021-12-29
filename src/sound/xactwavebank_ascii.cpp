@@ -103,7 +103,7 @@ void XACTWaveBank_ASCII::load(Common::SeekableReadStream &xwb) {
 		if (strings.size() != 8)
 			throw Common::Exception("ACTWaveBank_ASCII::load(): Invalid wave declaration");
 
-		wave.name = Common::FilePath::getStem(strings[1]);
+		wave.name = Common::FilePath::getStem(strings[1].toString());
 		wave.type = strings[0];
 
 		Common::parseString(strings[2], wave.samplingRate);

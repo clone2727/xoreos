@@ -26,9 +26,9 @@
 #define COMMON_FILEPATH_H
 
 #include <list>
+#include <string>
 
 #include "src/common/types.h"
-#include "src/common/ustring.h"
 
 namespace Common {
 
@@ -42,21 +42,21 @@ public:
 	 *  @param  p The path to look up.
 	 *  @return true if the path exists and is a regular file, false otherwise.
 	 */
-	static bool isRegularFile(const UString &p);
+	static bool isRegularFile(const std::string &p);
 
 	/** Does specified path exist and is it a directory?
 	 *
 	 *  @param  p The path to look up.
 	 *  @return true if the path exists and is a directory, false otherwise.
 	 */
-	static bool isDirectory(const UString &p);
+	static bool isDirectory(const std::string &p);
 
 	/** Return a file's size.
 	 *
 	 *  @param  p The file to look up.
 	 *  @return The size of the file or kFileInvalid if not a valid file.
 	 */
-	static size_t getFileSize(const UString &p);
+	static size_t getFileSize(const std::string &p);
 
 	/** Return a file name without its path.
 	 *
@@ -65,7 +65,7 @@ public:
 	 *  @param  p The path to manipulate.
 	 *  @return The path's file name.
 	 */
-	static UString getFile(const UString &p);
+	static std::string getFile(const std::string &p);
 
 	/** Return a file name's stem.
 	 *
@@ -74,7 +74,7 @@ public:
 	 *  @param  p The path to manipulate.
 	 *  @return The path's stem.
 	 */
-	static UString getStem(const UString &p);
+	static std::string getStem(const std::string &p);
 
 	/** Return a file name's extension.
 	 *
@@ -83,7 +83,7 @@ public:
 	 *  @param  p The path to manipulate.
 	 *  @return The path's extension.
 	 */
-	static UString getExtension(const UString &p);
+	static std::string getExtension(const std::string &p);
 
 	/** Change a file name's extension.
 	 *
@@ -93,7 +93,7 @@ public:
 	 *  @param  ext The path's new extension.
 	 *  @return The new path.
 	 */
-	static UString changeExtension(const UString &p, const UString &ext = "");
+	static std::string changeExtension(const std::string &p, const std::string &ext = "");
 
 	/** Return a path's directory.
 	 *
@@ -102,14 +102,14 @@ public:
 	 *  @param  p The path to manipulate.
 	 *  @return The path's directory.
 	 */
-	static UString getDirectory(const UString &p);
+	static std::string getDirectory(const std::string &p);
 
 	/** Is the given string an absolute path?
 	 *
 	 *  @param  p The path to check.
 	 *  @return true if the string describes an absolute path, false otherwise.
 	 */
-	static bool isAbsolute(const UString &p);
+	static bool isAbsolute(const std::string &p);
 
 	/** Is the given string an absolute path according to POSIX rules?
 	 *
@@ -119,7 +119,7 @@ public:
 	 *  @param  p The path to check.
 	 *  @return true if the string describes an absolute POSIX path, false otherwise.
 	 */
-	static bool isPOSIXAbsolute(const UString &p);
+	static bool isPOSIXAbsolute(const std::string &p);
 
 	/** Return the absolute path.
 	 *
@@ -132,7 +132,7 @@ public:
 	 *  @param  p The path to absolutize.
 	 *  @return The absolutized path.
 	 */
-	static UString absolutize(const UString &p);
+	static std::string absolutize(const std::string &p);
 
 	/** Return the path relative to the base path.
 	 *
@@ -141,7 +141,7 @@ public:
 	 *  @param  path The path to make relative.
 	 *  @return The relative path.
 	 */
-	static UString relativize(const UString &basePath, const UString &path);
+	static std::string relativize(const std::string &basePath, const std::string &path);
 
 	/** Normalize a path.
 	 *
@@ -163,7 +163,7 @@ public:
 	 *  @param  resolveSymLinks Should symbolic links be resolved?
 	 *  @return The normalized path.
 	 */
-	static UString normalize(const UString &p, bool resolveSymLinks = true);
+	static std::string normalize(const std::string &p, bool resolveSymLinks = true);
 
 	/** Return the canonical, absolutized and normalized path.
 	 *
@@ -177,7 +177,7 @@ public:
 	 *  @param  resolveSymLinks Should symbolic links be resolved?
 	 *  @return The canonicalized path.
 	 */
-	static UString canonicalize(const UString &p, bool resolveSymLinks = true);
+	static std::string canonicalize(const std::string &p, bool resolveSymLinks = true);
 
 	/** Find a directory's subdirectory.
 	 *
@@ -186,7 +186,7 @@ public:
 	 *  @param  caseInsensitive Should the case of the subdirectory be ignored?
 	 *  @return The path of the subdirectory or "" if not found.
 	 */
-	static UString findSubDirectory(const UString &directory, const UString &subDirectory,
+	static std::string findSubDirectory(const std::string &directory, const std::string &subDirectory,
 	                                bool caseInsensitive = false);
 
 	/** Collect all direct subdirectories of a directory in a list.
@@ -199,7 +199,7 @@ public:
 	 *  @return false if the specified path was not a directory or could not be searched;
 	 *          true otherwise.
 	 */
-	static bool getSubDirectories(const UString &directory, std::list<UString> &subDirectories);
+	static bool getSubDirectories(const std::string &directory, std::list<std::string> &subDirectories);
 
 	/** Create all directories in this path.
 	 *
@@ -209,19 +209,19 @@ public:
 	 *  @param  path The path to create.
 	 *  @return true if at least one directory was created.
 	 */
-	static bool createDirectories(const UString &path);
+	static bool createDirectories(const std::string &path);
 
 	/** Escape a string literal for use in a regexp. */
-	static UString escapeStringLiteral(const UString &str);
+	static std::string escapeStringLiteral(const std::string &str);
 
 	/** Format this file size into a human readable string. */
-	static UString getHumanReadableSize(size_t size);
+	static std::string getHumanReadableSize(size_t size);
 
 	/** Return the OS-specific path of the user's home directory.
 	 *
 	 *  If no home directory was accessible, an empty string is returned.
 	 */
-	static UString getHomeDirectory();
+	static std::string getHomeDirectory();
 
 	/** Return the OS-specific path of the config directory.
 	 *
@@ -233,7 +233,7 @@ public:
 	 *    $USERPROFILE/xoreos/ or the current directory,
 	 *    depending on the Windows version.
 	 */
-	static UString getConfigDirectory();
+	static std::string getConfigDirectory();
 
 	/** Return the OS-specific path of the user data directory.
 	 *
@@ -243,14 +243,14 @@ public:
 	 *  - On Mac OS X, this will evaluate to $HOME/Library/Application\ Support/xoreos/
 	 *  - On Windows, this will be the same place as getConfigDirectory()
 	 */
-	static UString getUserDataDirectory();
+	static std::string getUserDataDirectory();
 
 	/** Return a path suitable for writing into.
 	 *
 	 *  If the file is an absolute path, return it as is.
 	 *  Otherwise, prepend the user data directory.
 	 */
-	static UString getUserDataFile(UString file);
+	static std::string getUserDataFile(std::string file);
 };
 
 } // End of namespace Common

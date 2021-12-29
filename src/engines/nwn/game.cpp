@@ -190,18 +190,18 @@ void Game::mainMenu(bool playStartSound, bool showLegal) {
 void Game::getCharacters(std::vector<Common::UString> &characters, bool local) {
 	characters.clear();
 
-	Common::UString pcDir = ConfigMan.getString(local ? "NWN_localPCDir" : "NWN_serverPCDir");
+	std::string pcDir = ConfigMan.getString(local ? "NWN_localPCDir" : "NWN_serverPCDir").toString();
 	if (pcDir.empty())
 		return;
 
 	Common::FileList chars;
 	chars.addDirectory(pcDir);
 
-	for (Common::FileList::const_iterator c = chars.begin(); c != chars.end(); ++c) {
-		if (!Common::FilePath::getExtension(*c).equalsIgnoreCase(".bic"))
+	for (const std::string &c : chars) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(c), ".bic"))
 			continue;
 
-		characters.push_back(Common::FilePath::getStem(*c));
+		characters.push_back(Common::FilePath::getStem(c));
 	}
 
 	std::sort(characters.begin(), characters.end(), Common::UString::iless());
@@ -210,18 +210,18 @@ void Game::getCharacters(std::vector<Common::UString> &characters, bool local) {
 void Game::getModules(std::vector<Common::UString> &modules) {
 	modules.clear();
 
-	Common::UString moduleDir = ConfigMan.getString("NWN_extraModuleDir");
+	std::string moduleDir = ConfigMan.getString("NWN_extraModuleDir").toString();
 	if (moduleDir.empty())
 		return;
 
 	Common::FileList mods;
 	mods.addDirectory(moduleDir);
 
-	for (Common::FileList::const_iterator m = mods.begin(); m != mods.end(); ++m) {
-		if (!Common::FilePath::getExtension(*m).equalsIgnoreCase(".mod"))
+	for (const std::string &m : mods) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(m), ".mod"))
 			continue;
 
-		modules.push_back(Common::FilePath::getStem(*m));
+		modules.push_back(Common::FilePath::getStem(m));
 	}
 
 	std::sort(modules.begin(), modules.end(), Common::UString::iless());
@@ -230,11 +230,11 @@ void Game::getModules(std::vector<Common::UString> &modules) {
 void Game::getPremiumModules(std::vector<Common::UString> &modules) {
 	modules.clear();
 
-	Common::FileList mods(ConfigMan.getString("NWN_campaignDir"));
+	Common::FileList mods(ConfigMan.getString("NWN_campaignDir").toString());
 
-	for (Common::FileList::const_iterator m = mods.begin(); m != mods.end(); ++m)
-		if (isPremiumModule(*m))
-			modules.push_back(Common::FilePath::getStem(*m));
+	for (const std::string &m : mods)
+		if (isPremiumModule(m))
+			modules.push_back(Common::FilePath::getStem(m));
 
 	std::sort(modules.begin(), modules.end(), Common::UString::iless());
 }
@@ -257,7 +257,7 @@ bool Game::isPremiumModule(const Common::UString &module) {
 	};
 
 	for (size_t i = 0; i < ARRAYSIZE(kPremiumModules); i++)
-		if (Common::FilePath::getFile(module).equalsIgnoreCase(kPremiumModules[i]))
+		if (Common::String::equalsIgnoreCase(Common::FilePath::getFile(module.toString()), kPremiumModules[i]))
 			return true;
 
 	return false;

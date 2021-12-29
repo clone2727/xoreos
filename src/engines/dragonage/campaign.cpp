@@ -101,7 +101,7 @@ const Common::UString &Campaign::getExtendsUID() const {
 }
 
 void Campaign::read(const Common::UString &cifPath, const Common::UString &manifestPath) {
-	if (Common::FilePath::getStem(cifPath) == "singleplayer") {
+	if (Common::FilePath::getStem(cifPath.toString()) == "singleplayer") {
 		// Original campaign
 
 		if (!manifestPath.empty())

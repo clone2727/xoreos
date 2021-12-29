@@ -66,7 +66,7 @@ public:
 	bool probe(const Common::UString &directory, const Common::FileList &UNUSED(rootFiles)) const {
 
 		// There should be a system directory
-		Common::UString systemDir = Common::FilePath::findSubDirectory(directory, "system", true);
+		std::string systemDir = Common::FilePath::findSubDirectory(directory.toString(), "system", true);
 		if (systemDir.empty())
 			return false;
 

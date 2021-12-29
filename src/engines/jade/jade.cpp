@@ -73,18 +73,18 @@ JadeEngine::~JadeEngine() {
 /** Find all language TLKs in this Jade Empire installation. */
 static void findTLKs(const Common::UString &target, Common::FileList &tlks) {
 	Common::FileList files;
-	if (!files.addDirectory(target))
+	if (!files.addDirectory(target.toString()))
 		return;
 
-	files.addDirectory(Common::FilePath::findSubDirectory(target, "localizations", true), 1);
-	files.addDirectory(Common::FilePath::findSubDirectory(target, "localized", true), 1);
+	files.addDirectory(Common::FilePath::findSubDirectory(target.toString(), "localizations", true), 1);
+	files.addDirectory(Common::FilePath::findSubDirectory(target.toString(), "localized", true), 1);
 
 	const std::vector<Aurora::Language> gameLanguages = LangMan.getLanguages();
 	for (std::vector<Aurora::Language>::const_iterator l = gameLanguages.begin();
 	     l != gameLanguages.end(); ++l)
-		files.addDirectory(Common::FilePath::findSubDirectory(target, LangMan.getLanguageName(*l)), -1);
+		files.addDirectory(Common::FilePath::findSubDirectory(target.toString(), LangMan.getLanguageName(*l).toString()), -1);
 
-	files.addDirectory(Common::FilePath::findSubDirectory(target, "Chinese", true), -1);
+	files.addDirectory(Common::FilePath::findSubDirectory(target.toString(), "Chinese", true), -1);
 
 	files.getSubList("/dialog.tlk", true, tlks);
 }
@@ -114,7 +114,7 @@ static Common::UString getTLKDirectory(const Common::UString &target, Aurora::La
 
 	for (Common::FileList::const_iterator tlk = tlks.begin(); tlk != tlks.end(); ++tlk)
 		if (getTLKLanguage(*tlk) == language)
-			return Common::FilePath::getDirectory(Common::FilePath::relativize(target, *tlk));
+			return Common::FilePath::getDirectory(Common::FilePath::relativize(target.toString(), *tlk));
 
 	return "";
 }
@@ -239,16 +239,16 @@ static Common::UString findAndroidVOLanguageDir(const Common::UString &target) {
 	 * a language). In each, see if there's a sound/vo subdirectory. If there is, return
 	 * the subdirectory (i.e the language name). */
 
-	const Common::UString loc = Common::FilePath::findSubDirectory(target, "localized", true);
+	const std::string loc = Common::FilePath::findSubDirectory(target.toString(), "localized", true);
 	if (loc.empty())
 		return "";
 
-	std::list<Common::UString> langs;
+	std::list<std::string> langs;
 	Common::FilePath::getSubDirectories(loc, langs);
 
-	for (std::list<Common::UString>::const_iterator l = langs.begin(); l != langs.end(); ++l)
-		if (!Common::FilePath::findSubDirectory(*l, "sound/vo", true).empty())
-			return Common::FilePath::relativize(loc, *l);
+	for (const std::string& l : langs)
+		if (!Common::FilePath::findSubDirectory(l, "sound/vo", true).empty())
+			return Common::FilePath::relativize(loc, l);
 
 	return "";
 }
@@ -349,7 +349,7 @@ void JadeEngine::initConfig() {
 
 void JadeEngine::initGameConfig() {
 	ConfigMan.setString(Common::kConfigRealmGameTemp, "JADE_moduleDir",
-		Common::FilePath::findSubDirectory(_target, "data", true));
+		Common::FilePath::findSubDirectory(_target.toString(), "data", true));
 }
 
 void JadeEngine::deinit() {

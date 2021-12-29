@@ -95,7 +95,7 @@ void Console::updateMusic() {
 
 	setArguments("playmusic", _music);
 
-	Common::UString musicDir = Common::FilePath::findSubDirectory(ResMan.getDataBase(), "data/music", true);
+	std::string musicDir = Common::FilePath::findSubDirectory(ResMan.getDataBase().toString(), "data/music", true);
 	if (musicDir.empty())
 		return;
 

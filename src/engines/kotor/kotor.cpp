@@ -68,10 +68,10 @@ bool KotOREngine::detectLanguages(Aurora::GameID UNUSED(game), const Common::USt
                                   std::vector<Aurora::Language> &languages) const {
 	try {
 		Common::FileList files;
-		if (!files.addDirectory(target))
+		if (!files.addDirectory(target.toString()))
 			return true;
 
-		Common::UString tlk = files.findFirst("dialog.tlk", true);
+		std::string tlk = files.findFirst("dialog.tlk", true);
 		if (tlk.empty())
 			return true;
 
@@ -495,7 +495,7 @@ void KotOREngine::initConfig() {
 
 void KotOREngine::initGameConfig() {
 	ConfigMan.setString(Common::kConfigRealmGameTemp, "KOTOR_moduleDir",
-		Common::FilePath::findSubDirectory(_target, "modules", true));
+		Common::FilePath::findSubDirectory(_target.toString(), "modules", true));
 }
 
 void KotOREngine::checkConfig() {

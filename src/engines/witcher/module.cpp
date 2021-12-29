@@ -544,17 +544,17 @@ Common::UString Module::getDescription(const Common::UString &module) {
 }
 
 Common::UString Module::findModule(const Common::UString &module, bool relative) {
-	const Common::FileList modFiles(ConfigMan.getString("WITCHER_moduleDir"), -1);
+	const Common::FileList modFiles(ConfigMan.getString("WITCHER_moduleDir").toString(), -1);
 
-	for (Common::FileList::const_iterator m = modFiles.begin(); m != modFiles.end(); ++m) {
-		if (!Common::FilePath::getFile(*m).equalsIgnoreCase(module + ".mod") &&
-		    !Common::FilePath::getFile(*m).equalsIgnoreCase(module + ".adv"))
+	for (const std::string& m : modFiles) {
+		if (!Common::String::equalsIgnoreCase(Common::FilePath::getFile(m), module.toString() + ".mod") &&
+		    !Common::String::equalsIgnoreCase(Common::FilePath::getFile(m), module.toString() + ".adv"))
 			continue;
 
 		if (!relative)
-			return *m;
+			return m;
 
-		return Common::FilePath::relativize(ResMan.getDataBase(), *m);
+		return Common::FilePath::relativize(ResMan.getDataBase().toString(), m);
 	}
 
 	return "";

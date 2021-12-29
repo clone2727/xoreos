@@ -154,7 +154,7 @@ void Module::preparePremiumModule(const Common::UString &module) {
 		std::vector<byte> md5;
 		Common::hashMD5(mod, md5);
 
-		indexMandatoryArchive(Common::FilePath::changeExtension(module, ".hak"), 1001, md5, _resHAKs);
+		indexMandatoryArchive(Common::FilePath::changeExtension(module.toString(), ".hak"), 1001, md5, _resHAKs);
 	} catch (...) {
 	}
 }
@@ -781,7 +781,7 @@ void Module::delayScript(const Common::UString &script,
 }
 
 Common::UString Module::getDescriptionExtra(Common::UString module) {
-	if (!Common::FilePath::getExtension(module).equalsIgnoreCase(".mod"))
+	if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(module.toString()), ".mod"))
 		module += ".mod";
 
 	try {
@@ -796,7 +796,7 @@ Common::UString Module::getDescriptionExtra(Common::UString module) {
 }
 
 Common::UString Module::getDescriptionCampaign(Common::UString module) {
-	if (!Common::FilePath::getExtension(module).equalsIgnoreCase(".nwm"))
+	if (!Common::String::equalsIgnoreCase(Common::FilePath::getExtension(module.toString()), ".nwm"))
 		module += ".nwm";
 
 	try {

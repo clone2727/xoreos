@@ -130,7 +130,7 @@ void HERFFile::readResList(Common::SeekableReadStream &herf) {
 
 		std::map<uint32_t, Common::UString>::const_iterator name = dict.find(res->hash);
 		if (name != dict.end()) {
-			res->name = Common::FilePath::getStem(name->second);
+			res->name = Common::FilePath::getStem(name->second.toString());
 			res->type = TypeMan.getFileType(name->second);
 		}
 

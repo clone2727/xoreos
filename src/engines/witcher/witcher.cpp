@@ -70,7 +70,7 @@ bool WitcherEngine::detectLanguages(Aurora::GameID UNUSED(game), const Common::U
                                     std::vector<Aurora::Language> &languagesText,
                                     std::vector<Aurora::Language> &languagesVoice) const {
 	try {
-		Common::UString dataDir = Common::FilePath::findSubDirectory(target, "data", true);
+		std::string dataDir = Common::FilePath::findSubDirectory(target.toString(), "data", true);
 		if (dataDir.empty())
 			return true;
 
@@ -81,8 +81,8 @@ bool WitcherEngine::detectLanguages(Aurora::GameID UNUSED(game), const Common::U
 		for (size_t i = 0; i < Aurora::kLanguageMAX; i++) {
 			const uint32_t langID = LangMan.getLanguageID((Aurora::Language) i);
 
-			const Common::UString voiceKey = Common::String::format("lang_%d.key"  , langID);
-			const Common::UString textKey  = Common::String::format("dialog_%d.tlk", langID);
+			const std::string voiceKey = Common::String::format("lang_%d.key"  , langID);
+			const std::string textKey  = Common::String::format("dialog_%d.tlk", langID);
 
 			if (files.contains(voiceKey, true))
 				languagesVoice.push_back((Aurora::Language) i);
@@ -271,7 +271,7 @@ void WitcherEngine::initConfig() {
 
 void WitcherEngine::initGameConfig() {
 	ConfigMan.setString(Common::kConfigRealmGameTemp, "WITCHER_moduleDir",
-		Common::FilePath::findSubDirectory(_target, "data/modules", true));
+		Common::FilePath::findSubDirectory(_target.toString(), "data/modules", true));
 }
 
 void WitcherEngine::initLua() {

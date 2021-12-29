@@ -92,10 +92,10 @@ public:
 			return false;
 
 		// The directory containing what was originally within the PE resources
-		if (Common::FilePath::findSubDirectory(directory, "resources").empty())
+		if (Common::FilePath::findSubDirectory(directory.toString(), "resources").empty())
 			return false;
 		// The directory containing the original game data files
-		if (Common::FilePath::findSubDirectory(directory, "steamassets").empty())
+		if (Common::FilePath::findSubDirectory(directory.toString(), "steamassets").empty())
 			return false;
 
 		return true;
@@ -113,17 +113,17 @@ public:
 	bool probe(const Common::UString &directory, const Common::FileList &UNUSED(rootFiles)) const {
 
 		// The directory containing the Mac binary
-		if (Common::FilePath::findSubDirectory(directory, "MacOS").empty())
+		if (Common::FilePath::findSubDirectory(directory.toString(), "MacOS").empty())
 			return false;
 		// The directory containing what was originally within the PE resources
-		if (Common::FilePath::findSubDirectory(directory, "Resources").empty())
+		if (Common::FilePath::findSubDirectory(directory.toString(), "Resources").empty())
 			return false;
 		// The directory containing the original game data files
-		if (Common::FilePath::findSubDirectory(directory, "GameData").empty())
+		if (Common::FilePath::findSubDirectory(directory.toString(), "GameData").empty())
 			return false;
 
 		// The game binary found in the Aspyr Mac port
-		Common::FileList binaryFiles(Common::FilePath::findSubDirectory(directory, "MacOS"));
+		Common::FileList binaryFiles(Common::FilePath::findSubDirectory(directory.toString(), "MacOS"));
 		if (!binaryFiles.contains("KOTOR2", false))
 			return false;
 
@@ -143,7 +143,7 @@ public:
 
 		// If the "dataxbox" directory exists and "weapons.erf" exists,
 		// this should be a valid path for the Xbox port
-		const Common::UString appDirectory = Common::FilePath::findSubDirectory(directory, "dataxbox");
+		const std::string appDirectory = Common::FilePath::findSubDirectory(directory.toString(), "dataxbox");
 
 		return !appDirectory.empty() && rootFiles.contains("/weapons.erf", true);
 	}

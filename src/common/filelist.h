@@ -26,20 +26,19 @@
 #define COMMON_FILELIST_H
 
 #include <list>
-
-#include "src/common/ustring.h"
+#include <string>
 
 namespace Common {
 
 /** A list of files. */
 class FileList {
 public:
-	typedef std::list<UString>::const_iterator const_iterator;
+	typedef std::list<std::string>::const_iterator const_iterator;
 
 	FileList();
 	FileList(const FileList &list);
 	/** Construct a list with the contents of this directory. See addDirectory(). */
-	FileList(const UString &directory, int recurseDepth = 0);
+	FileList(const std::string &directory, int recurseDepth = 0);
 	~FileList();
 
 	FileList &operator=(const FileList &list);
@@ -60,7 +59,7 @@ public:
 	 *  Files that do not match the base path will be removed from the list.
 	 *  See also FilePath::relativize().
 	 */
-	void relativize(const Common::UString &basePath);
+	void relativize(const std::string &basePath);
 
 	/** Return a const_iterator pointing to the beginning of the list. */
 	const_iterator begin() const;
@@ -75,7 +74,7 @@ public:
 	 *  @return true if the directory was successfully added to the list,
 	 *          false otherwise.
 	 */
-	bool addDirectory(const UString &directory, int recurseDepth = 0);
+	bool addDirectory(const std::string &directory, int recurseDepth = 0);
 
 	/** Add subdirectories of a directory to the list.
 	 *
@@ -83,7 +82,7 @@ public:
 	 *  @return true if the subdirectories were successfully added to the list,
 	 *          false otherwise.
 	 */
-	bool addSubDirectories(const UString &directory);
+	bool addSubDirectories(const std::string &directory);
 
 	/** Add files ending with the given string into another FileList.
 	 *
@@ -92,7 +91,7 @@ public:
 	 *  @param  subList The FileList to where to add the matching files.
 	 *  @return true if at least one matching file was found.
 	 */
-	bool getSubList(const UString &str, bool caseInsensitive, FileList &subList) const;
+	bool getSubList(const std::string &str, bool caseInsensitive, FileList &subList) const;
 
 	/** Add files matching the given regex into another FileList.
 	 *
@@ -101,7 +100,7 @@ public:
 	 *  @param  subList The FileList to where to add the matching files.
 	 *  @return true if at least one matching file was found.
 	 */
-	bool getSubListGlob(const UString &glob, bool caseInsensitive, FileList &subList) const;
+	bool getSubListGlob(const std::string &glob, bool caseInsensitive, FileList &subList) const;
 
 	/** Does the list contain at least one file ending with the given string?
 	 *
@@ -109,7 +108,7 @@ public:
 	 *  @param  caseInsensitive Should the case of the file name be ignored?
 	 *  @return true if at least one matching file is found, false otherwise.
 	 */
-	bool contains(const UString &str, bool caseInsensitive) const;
+	bool contains(const std::string &str, bool caseInsensitive) const;
 
 	/** Does the list contain at least one file matching the given regex?
 	 *
@@ -117,7 +116,7 @@ public:
 	 *  @param  caseInsensitive Should the case of the file name be ignored?
 	 *  @return true if at least one matching file is found, false otherwise.
 	 */
-	bool containsGlob(const UString &glob, bool caseInsensitive) const;
+	bool containsGlob(const std::string &glob, bool caseInsensitive) const;
 
 	/** Find the first file ending with the given string.
 	 *
@@ -126,7 +125,7 @@ public:
 	 *  @return The path of the first matching file, or "" if such a file is not
 	 *          in the list.
 	 */
-	UString findFirst(const UString &str, bool caseInsensitive) const;
+	std::string findFirst(const std::string &str, bool caseInsensitive) const;
 
 	/** Find the first file matching the given regex.
 	 *
@@ -135,10 +134,10 @@ public:
 	 *  @return The path of the first matching file, or "" if such a file is not
 	 *          in the list.
 	 */
-	UString findFirstGlob(const UString &glob, bool caseInsensitive) const;
+	std::string findFirstGlob(const std::string &glob, bool caseInsensitive) const;
 
 private:
-	typedef std::list<UString> Files;
+	typedef std::list<std::string> Files;
 
 	Files _files;
 };

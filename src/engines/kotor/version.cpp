@@ -245,9 +245,9 @@ bool Version::detectMacOSX(const Common::UString &directory) {
 		't','h','e',' ','O','l','d',' ','R','e','p','u','b','l','i','c','\0','\0'
 	};
 
-	Common::UString appDir = Common::FilePath::findSubDirectory(directory, "KOTOR.app/Contents/MacOS", true);
+	std::string appDir = Common::FilePath::findSubDirectory(directory.toString(), "KOTOR.app/Contents/MacOS", true);
 	if (appDir.empty())
-		appDir = Common::FilePath::findSubDirectory(directory, "Knights of the Old Republic.app/Contents/MacOS", true);
+		appDir = Common::FilePath::findSubDirectory(directory.toString(), "Knights of the Old Republic.app/Contents/MacOS", true);
 	if (appDir.empty())
 		return false;
 
@@ -370,10 +370,10 @@ bool Version::detectXbox(const Common::UString &directory) {
 byte *Version::readFile(const Common::UString &directory, const Common::UString &file, size_t &size) {
 	Common::FileList files;
 
-	if (!files.addDirectory(directory))
+	if (!files.addDirectory(directory.toString()))
 		return 0;
 
-	return readFile(files.findFirst(file, true), size);
+	return readFile(files.findFirst(file.toString(), true), size);
 }
 
 byte *Version::readFile(const Common::UString &path, size_t &size) {

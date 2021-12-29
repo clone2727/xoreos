@@ -113,29 +113,29 @@ bool Campaigns::isRunning() const {
 void Campaigns::findCampaigns() {
 	status("Looking for campaigns...");
 
-	const Common::UString baseDir = ResMan.getDataBase();
+	const std::string baseDir = ResMan.getDataBase().toString();
 
 	// Single player
 
-	const Common::UString  spDir = Common::FilePath::findSubDirectory(baseDir, "modules/single player", true);
+	const std::string spDir = Common::FilePath::findSubDirectory(baseDir, "modules/single player", true);
 	const Common::FileList spFiles(spDir, -1);
 	addCampaign(readCampaign(spFiles.findFirst("singleplayer.cif", true)));
 
 	// DLCs
 
-	const Common::UString dlcDir = Common::FilePath::findSubDirectory(baseDir, "addins", true);
+	const std::string dlcDir = Common::FilePath::findSubDirectory(baseDir, "addins", true);
 
-	std::list<Common::UString> dlcDirs;
+	std::list<std::string> dlcDirs;
 	Common::FilePath::getSubDirectories(dlcDir, dlcDirs);
 
-	for (std::list<Common::UString>::const_iterator d = dlcDirs.begin(); d != dlcDirs.end(); ++d) {
-		const Common::FileList dlcFiles(*d);
-		const Common::FileList moduleFiles(Common::FilePath::findSubDirectory(*d, "module", true));
+	for (const std::string& d : dlcDirs) {
+		const Common::FileList dlcFiles(d);
+		const Common::FileList moduleFiles(Common::FilePath::findSubDirectory(d, "module", true));
 
-		const Common::UString cifFile      = moduleFiles.findFirstGlob(".*\\.cif", true);
-		const Common::UString manifestFile = dlcFiles.findFirst("/manifest.xml", true);
+		const std::string cifFile      = moduleFiles.findFirstGlob(".*\\.cif", true);
+		const std::string manifestFile = dlcFiles.findFirst("/manifest.xml", true);
 
-		const Common::UString addinBase = Common::FilePath::relativize(dlcDir, *d);
+		const std::string addinBase = Common::FilePath::relativize(dlcDir, d);
 
 		addCampaign(readCampaign(cifFile, manifestFile, addinBase));
 	}
@@ -166,7 +166,7 @@ Campaign *Campaigns::readCampaign(const Common::UString &cifPath, const Common::
 
 	} catch (...) {
 		Common::exceptionDispatcherWarning("Failed reading campaign \"%s\"",
-		                                   Common::FilePath::getStem(cifPath).c_str());
+		                                   Common::FilePath::getStem(cifPath.toString()).c_str());
 	}
 
 	return campaign;

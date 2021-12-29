@@ -129,13 +129,12 @@ void SaveLoadMenu::callbackKeyInput(const Events::Key &key, const Events::EventT
 
 void SaveLoadMenu::addSavedGameItems(Odyssey::WidgetListBox *listBox) {
 	Common::FileList dirs;
-	Common::UString savesDir = Common::FilePath::normalize(ConfigMan.getString("path") + "/saves");
+	std::string savesDir = Common::FilePath::normalize(ConfigMan.getString("path").toString() + "/saves");
 	dirs.addSubDirectories(savesDir);
 	Common::UString slotTextFormat = TalkMan.getString(1594);
 
 	dirs.sort(true);
-	for (Common::FileList::const_iterator it = dirs.begin(); it != dirs.end(); ++it) {
-		Common::UString saveDir = *it;
+	for (const std::string& saveDir : dirs) {
 		Common::UString baseName;
 
 		try {
@@ -189,7 +188,7 @@ Common::UString SaveLoadMenu::getNewSaveDirectory() const {
 
 Common::UString SaveLoadMenu::getBaseNameFromDirectory(const Common::UString &dir) const {
 	Common::UString result;
-	Common::UString relativeDir(Common::FilePath::getFile(dir));
+	Common::UString relativeDir(Common::FilePath::getFile(dir.toString()));
 
 	if (relativeDir.contains("QUICKSAVE"))
 		result = "Quick Save";

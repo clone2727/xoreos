@@ -101,7 +101,7 @@ const Common::UString &Campaign::getExtendsUID() const {
 }
 
 void Campaign::read(const Common::UString &cifPath, const Common::UString &manifestPath) {
-	if (Common::FilePath::getStem(cifPath) == "campaign_base") {
+	if (Common::FilePath::getStem(cifPath.toString()) == "campaign_base") {
 		// Original campaign
 
 		if (!manifestPath.empty())

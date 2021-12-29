@@ -82,7 +82,7 @@ class EngineProbeWindowsOrigin : public EngineProbeWindows {
 public:
 	bool probe(const Common::UString &directory, const Common::FileList &UNUSED(rootFiles)) const {
 		// If the executable is found, this should be a valid path
-		if (Common::FileList(directory + "/bin_ship").contains("/dragonage2.exe", true))
+		if (Common::FileList(directory.toString() + "/bin_ship").contains("/dragonage2.exe", true))
 			return true;
 
 		return false;
@@ -99,7 +99,7 @@ public:
 		/* If we find the Xbox executable and a Dragon Age II specific file,
 		 * this should be a valid path. */
 		if (rootFiles.contains("default.xex", true) &&
-			Common::FileList(Common::FilePath::findSubDirectory(directory, "modules/campaign_base", true)).contains("campaign_base.cif", true))
+			Common::FileList(Common::FilePath::findSubDirectory(directory.toString(), "modules/campaign_base", true)).contains("campaign_base.cif", true))
 			return true;
 
 		return false;

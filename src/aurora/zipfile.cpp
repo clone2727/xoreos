@@ -60,7 +60,7 @@ void ZIPFile::load() {
 	for (Common::ZipFile::FileList::const_iterator file = files.begin(); file != files.end(); ++file) {
 		Resource res;
 
-		res.name  = Common::FilePath::getStem(file->name);
+		res.name  = Common::FilePath::getStem(file->name.toString());
 		res.type  = TypeMan.getFileType(file->name);
 		res.index = file->index;
 

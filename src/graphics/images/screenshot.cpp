@@ -43,8 +43,8 @@ namespace Graphics {
 		return false;
 	}
 
-	filename = Common::FilePath::getUserDataFile(filename);
-	if (Common::FilePath::isRegularFile(filename))
+	filename = Common::FilePath::getUserDataFile(filename.toString());
+	if (Common::FilePath::isRegularFile(filename.toString()))
 		// We already did a screenshot this second
 		return false;
 

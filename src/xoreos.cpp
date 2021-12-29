@@ -171,12 +171,12 @@ int main(int argc, char **argv) {
 
 	Common::UString baseDir;
 	try {
-		baseDir = Common::FilePath::canonicalize(dirArg);
+		baseDir = Common::FilePath::canonicalize(dirArg.toString());
 	} catch (...) {
 		error("Invalid path \"%s\"", dirArg.c_str());
 	}
 
-	if (!Common::FilePath::isDirectory(baseDir) && !Common::FilePath::isRegularFile(baseDir))
+	if (!Common::FilePath::isDirectory(baseDir.toString()) && !Common::FilePath::isRegularFile(baseDir.toString()))
 		error("No such file or directory \"%s\"", baseDir.c_str());
 
 	std::list<const Engines::EngineProbe *> probes;

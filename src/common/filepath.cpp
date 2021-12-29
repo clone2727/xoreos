@@ -50,15 +50,15 @@ using boost::iequals;
 
 namespace Common {
 
-bool FilePath::isRegularFile(const UString &p) {
+bool FilePath::isRegularFile(const std::string &p) {
 	return (exists(p.c_str()) && is_regular_file(p.c_str()));
 }
 
-bool FilePath::isDirectory(const UString &p) {
+bool FilePath::isDirectory(const std::string &p) {
 	return (exists(p.c_str()) && is_directory(p.c_str()));
 }
 
-size_t FilePath::getFileSize(const UString &p) {
+size_t FilePath::getFileSize(const std::string &p) {
 	uintmax_t size = (uintmax_t) -1;
 
 	try {
@@ -79,25 +79,25 @@ size_t FilePath::getFileSize(const UString &p) {
 	return size;
 }
 
-UString FilePath::getFile(const UString &p) {
+std::string FilePath::getFile(const std::string &p) {
 	path file(p.c_str());
 
 	return file.filename().string();
 }
 
-UString FilePath::getStem(const UString &p) {
+std::string FilePath::getStem(const std::string &p) {
 	path file(p.c_str());
 
 	return file.stem().string();
 }
 
-UString FilePath::getExtension(const UString &p) {
+std::string FilePath::getExtension(const std::string &p) {
 	path file(p.c_str());
 
 	return file.extension().string();
 }
 
-UString FilePath::changeExtension(const UString &p, const UString &ext) {
+std::string FilePath::changeExtension(const std::string &p, const std::string &ext) {
 	path file(p.c_str());
 
 	file.replace_extension(ext.c_str());
@@ -105,17 +105,17 @@ UString FilePath::changeExtension(const UString &p, const UString &ext) {
 	return file.string();
 }
 
-UString FilePath::getDirectory(const UString &p) {
+std::string FilePath::getDirectory(const std::string &p) {
 	path file(p.c_str());
 
 	return file.parent_path().string();
 }
 
-bool FilePath::isAbsolute(const UString &p) {
+bool FilePath::isAbsolute(const std::string &p) {
 	return boost::filesystem::path(p.c_str()).is_absolute();
 }
 
-bool FilePath::isPOSIXAbsolute(const UString &p) {
+bool FilePath::isPOSIXAbsolute(const std::string &p) {
 	return !p.empty() && *p.begin() == '/';
 }
 
@@ -128,7 +128,7 @@ static path convertToSlash(const path &p) {
 	return path(std::regex_replace(p.string(), bSlash, fSlash, flags));
 }
 
-UString FilePath::absolutize(const UString &p) {
+std::string FilePath::absolutize(const std::string &p) {
 	path source = convertToSlash(p.c_str()).native();
 
 	// Resolve ~ as the user's home directory
@@ -145,19 +145,19 @@ UString FilePath::absolutize(const UString &p) {
 	return convertToSlash(boost::filesystem::absolute(source)).string().c_str();
 }
 
-UString FilePath::relativize(const UString &basePath, const UString &path) {
-	const Common::UString normPath = normalize(path, false);
-	const Common::UString normBase = normalize(basePath, false);
+std::string FilePath::relativize(const std::string &basePath, const std::string &path) {
+	const std::string normPath = normalize(path, false);
+	const std::string normBase = normalize(basePath, false);
 
-	UString relative = "";
+	std::string relative = "";
 
-	if (normPath.beginsWith(normBase))
-		relative = normPath.substr(normPath.getPosition(normBase.size() + 1), normPath.end());
+	if (boost::algorithm::starts_with(normPath, normBase))
+		relative = normPath.substr(normBase.size() + 1);
 
 	return relative;
 }
 
-UString FilePath::normalize(const UString &p, bool resolveSymLinks) {
+std::string FilePath::normalize(const std::string &p, bool resolveSymLinks) {
 	boost::filesystem::path source = convertToSlash(p.c_str()).native();
 	boost::filesystem::path result;
 
@@ -233,11 +233,11 @@ UString FilePath::normalize(const UString &p, bool resolveSymLinks) {
 	return convertToSlash(result).string().c_str();
 }
 
-UString FilePath::canonicalize(const UString &p, bool resolveSymLinks) {
+std::string FilePath::canonicalize(const std::string &p, bool resolveSymLinks) {
 	return normalize(absolutize(p), resolveSymLinks);
 }
 
-bool FilePath::getSubDirectories(const UString &directory, std::list<UString> &subDirectories) {
+bool FilePath::getSubDirectories(const std::string &directory, std::list<std::string> &subDirectories) {
 	path dirPath(directory.c_str());
 
 	try {
@@ -255,10 +255,10 @@ bool FilePath::getSubDirectories(const UString &directory, std::list<UString> &s
 	return true;
 }
 
-static void splitDirectories(const UString &directory, std::list<UString> &dirs) {
-	UString curDir;
+static void splitDirectories(const std::string &directory, std::list<std::string> &dirs) {
+	std::string curDir;
 
-	for (UString::iterator it = directory.begin(); it != directory.end(); ++it) {
+	for (std::string::const_iterator it = directory.begin(); it != directory.end(); ++it) {
 		uint32_t c = *it;
 
 		if (c == '/') {
@@ -281,18 +281,18 @@ static void splitDirectories(const UString &directory, std::list<UString> &dirs)
 		dirs.push_back(curDir);
 }
 
-static UString findSubDirectory_internal(const UString &directory, const UString &subDirectory,
+static std::string findSubDirectory_internal(const std::string &directory, const std::string &subDirectory,
 		bool caseInsensitive) {
 
 	try {
 		// Special case: . is the same, current directory
-		if (subDirectory == UString("."))
+		if (subDirectory == ".")
 			return directory;
 
 		const path dirPath(directory.c_str());
 
 		// Special case: .. is the parent directory
-		if (subDirectory == UString("..")) {
+		if (subDirectory == "..") {
 			path parent = dirPath.parent_path();
 			if (parent == dirPath)
 				return "";
@@ -321,7 +321,7 @@ static UString findSubDirectory_internal(const UString &directory, const UString
 	return "";
 }
 
-UString FilePath::findSubDirectory(const UString &directory, const UString &subDirectory,
+std::string FilePath::findSubDirectory(const std::string &directory, const std::string &subDirectory,
 		bool caseInsensitive) {
 
 	if (!exists(directory.c_str()) || !is_directory(directory.c_str()))
@@ -333,19 +333,19 @@ UString FilePath::findSubDirectory(const UString &directory, const UString &subD
 		return directory;
 
 	// Split the subDirectory string into actual directories
-	std::list<UString> dirs;
+	std::list<std::string> dirs;
 	splitDirectories(subDirectory, dirs);
 
 	// Iterate over the directory list to find each successive subdirectory
-	UString curDir = directory;
-	for (std::list<UString>::iterator it = dirs.begin(); it != dirs.end(); ++it)
+	std::string curDir = directory;
+	for (std::list<std::string>::iterator it = dirs.begin(); it != dirs.end(); ++it)
 		if ((curDir = findSubDirectory_internal(curDir, *it, caseInsensitive)).empty())
 			return "";
 
 	return curDir;
 }
 
-bool FilePath::createDirectories(const UString &path) {
+bool FilePath::createDirectories(const std::string &path) {
 	try {
 		return create_directories(path.c_str());
 	} catch (std::exception &se) {
@@ -353,14 +353,14 @@ bool FilePath::createDirectories(const UString &path) {
 	}
 }
 
-UString FilePath::escapeStringLiteral(const UString &str) {
+std::string FilePath::escapeStringLiteral(const std::string &str) {
 	const std::regex esc("[\\^\\.\\$\\|\\(\\)\\[\\]\\*\\+\\?\\/\\\\]");
 	const std::string rep("\\$&");
 
 	return std::regex_replace(std::string(str.c_str()), esc, rep);
 }
 
-UString FilePath::getHumanReadableSize(size_t size) {
+std::string FilePath::getHumanReadableSize(size_t size) {
 	static const char * const sizes[] = {"B", "K", "M", "G"};
 
 	double s = size;
@@ -374,19 +374,19 @@ UString FilePath::getHumanReadableSize(size_t size) {
 	return String::format("%.2lf%s", s, sizes[n]);
 }
 
-UString FilePath::getHomeDirectory() {
-	return Platform::getHomeDirectory();
+std::string FilePath::getHomeDirectory() {
+	return Platform::getHomeDirectory().toString();
 }
 
-UString FilePath::getConfigDirectory() {
-	return Platform::getConfigDirectory();
+std::string FilePath::getConfigDirectory() {
+	return Platform::getConfigDirectory().toString();
 }
 
-UString FilePath::getUserDataDirectory() {
-	return Platform::getUserDataDirectory();
+std::string FilePath::getUserDataDirectory() {
+	return Platform::getUserDataDirectory().toString();
 }
 
-UString FilePath::getUserDataFile(UString file) {
+std::string FilePath::getUserDataFile(std::string file) {
 	if (!isAbsolute(file))
 		file = getUserDataDirectory() + "/" + file;
 
