@@ -105,6 +105,12 @@ inline T toUpper(T c) {
 	return isASCII(c) ? std::toupper(c) : c;
 }
 
+/** Convert a string to its lowercase equivalent. */
+std::string toLower(const std::string &str);
+
+/** Convert a string to its uppercase equivalent. */
+std::string toUpper(const std::string &str);
+
 /** Convert a UTF-16 string into UTF-8. */
 std::string convertToUTF8(const std::u16string &str);
 

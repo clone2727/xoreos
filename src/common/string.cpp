@@ -35,6 +35,25 @@
 namespace Common {
 namespace String {
 
+namespace {
+
+/** The function type used by the ctype class functions. */
+typedef char (*TransformFunction)(char);
+
+/** Apply a transform over each character in a string.  */
+template<TransformFunction func>
+inline std::string applyTransform(const std::string &str) {
+	std::string result;
+	result.reserve(str.size());
+
+	for (char c : str)
+		result.push_back(func(c));
+
+	return result;
+}
+
+} // End of anonymous namespace
+
 std::string format(const char* format, ...) {
 	va_list va;
 	va_start(va, format);
@@ -133,6 +152,14 @@ int compareIgnoreCase(const char *left, const char *right) {
 
 	return result;
 #endif
+}
+
+std::string toLower(const std::string &str) {
+	return applyTransform<toLower<char>>(str);
+}
+
+std::string toUpper(const std::string &str) {
+	return applyTransform<toUpper<char>>(str);
 }
 
 } // End of namespace String
