@@ -33,7 +33,7 @@
 
 namespace Common {
 
-UString generateIDRandomString() {
+std::string generateIDRandomString() {
 	std::stringstream ss;
 
 	ss << boost::uuids::random_generator()();
@@ -46,7 +46,7 @@ uint32_t generateIDNumber() {
 	return idNumber.fetch_add(1, std::memory_order_relaxed);
 }
 
-static UString uint64ToString(uint64_t i) {
+static std::string uint64ToString(uint64_t i) {
 	std::string str;
 	str.reserve(20);
 
@@ -61,7 +61,7 @@ static UString uint64ToString(uint64_t i) {
 }
 
 static std::atomic<uint64_t> idNumberString(1);
-UString generateIDNumberString() {
+std::string generateIDNumberString() {
 	return uint64ToString(idNumberString.fetch_add(1, std::memory_order_relaxed));
 }
 

@@ -25,14 +25,14 @@
 #ifndef COMMON_UUID_H
 #define COMMON_UUID_H
 
-#include "src/common/ustring.h"
+#include <string>
 
 namespace Common {
 
-UString generateIDRandomString();
+std::string generateIDRandomString();
 
 uint32_t generateIDNumber();
-UString generateIDNumberString();
+std::string generateIDNumberString();
 
 } // End of namespace Common
 
