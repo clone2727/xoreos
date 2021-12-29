@@ -58,7 +58,7 @@ Thread::~Thread() {
 	destroyThread();
 }
 
-bool Thread::createThread(const UString &name) {
+bool Thread::createThread(const std::string &name) {
 	if (_threadRunning.load(std::memory_order_relaxed)) {
 		if (_name == name) {
 			warning("Thread::createThread(): Thread \"%s\" already running", _name.c_str());
@@ -142,7 +142,7 @@ namespace {
 
 // This needs to be a separate function because MSVC is too incompetent to handle
 // both SEH and an unwind in the same function.
-void setCurrentThreadNameSEH(const Common::UString &name) {
+void setCurrentThreadNameSEH(const std::string &name) {
 	// To set the name in the debugger, we need to use SEH. Use the non-header-defined
 	// struct. It has to be aligned on an 8 byte boundary, even on 32-bit.
 	struct alignas(8) {
@@ -169,7 +169,7 @@ void setCurrentThreadNameSEH(const Common::UString &name) {
 
 #endif
 
-void Thread::setCurrentThreadName(const Common::UString &name) {
+void Thread::setCurrentThreadName(const std::string &name) {
 #if defined(__linux__)
 	// We need to fit into a 16 byte array
 	char buffer[16];

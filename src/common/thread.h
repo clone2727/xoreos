@@ -34,10 +34,9 @@
 #endif
 
 #include <atomic>
+#include <string>
 
 #include <boost/noncopyable.hpp>
-
-#include "src/common/ustring.h"
 
 namespace Common {
 
@@ -47,7 +46,7 @@ public:
 	Thread();
 	virtual ~Thread();
 
-	bool createThread(const UString &name = "");
+	bool createThread(const std::string &name = "");
 	bool destroyThread();
 
 	/**
@@ -55,14 +54,14 @@ public:
 	 * Otherwise, a no-op. If the name is longer than the platform
 	 * supports, it is truncated to fit.
 	 */
-	static void setCurrentThreadName(const Common::UString &name);
+	static void setCurrentThreadName(const std::string &name);
 
 protected:
 	std::atomic<bool> _killThread;
 
 private:
 	std::thread _thread;
-	Common::UString _name;
+	std::string _name;
 
 	std::atomic<bool> _threadRunning;
 
